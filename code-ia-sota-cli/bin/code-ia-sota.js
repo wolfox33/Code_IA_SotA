@@ -10,6 +10,8 @@ import fsExtra from "fs-extra";
 import simpleGit from "simple-git";
 import pc from "picocolors";
 
+import { parseFrontmatter } from "../lib/frontmatter.js";
+
 const REPO_URL =
   "https://github.com/wolfox33/Code_IA_SotA.git";
 
@@ -118,6 +120,22 @@ const REQUIRED_OPERATIONAL_SKILL_SECTIONS = [
   ["Procedure", "Processo", "Review dimensions", "Diagnostic dimensions"],
   ["Verification"]
 ];
+
+const ARCHETYPE_REQUIRED_SKILL_SECTIONS = {
+  reference: [
+    ["Objetivo", "Objective"],
+    ["Use this skill when"],
+    ["Do not use this skill when"],
+    ["Output contracts", "Output esperado"],
+    ["Verification"]
+  ],
+  task: REQUIRED_OPERATIONAL_SKILL_SECTIONS,
+  "high-risk": [
+    ...REQUIRED_OPERATIONAL_SKILL_SECTIONS,
+    ["Invariants", "Invariantes"],
+    ["Pitfalls"]
+  ]
+};
 
 const DENSITY_THRESHOLD = parseInt(process.env.HARNESS_DENSITY_THRESHOLD || "30", 10);
 const FAIL_ON_WARNINGS = process.env.HARNESS_FAIL_ON_WARNINGS === "true";
@@ -396,36 +414,6 @@ async function copyFiles(tmpDir) {
   }
 }
 
-function parseFrontmatter(content) {
-  const normalizedContent = content.replace(/\r\n/g, "\n");
-
-  if (!normalizedContent.startsWith("---\n")) {
-    return null;
-  }
-
-  const endIndex = normalizedContent.indexOf("\n---", 4);
-
-  if (endIndex === -1) {
-    return null;
-  }
-
-  const raw = normalizedContent.slice(4, endIndex).trim();
-  const data = {};
-
-  for (const line of raw.split("\n")) {
-    const match = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
-
-    if (match) {
-      data[match[1]] = match[2].replace(/^["']|["']$/g, "");
-    }
-  }
-
-  return {
-    data,
-    body: normalizedContent.slice(endIndex + 5).trim()
-  };
-}
-
 function hasSection(content, sectionNames) {
   const names = Array.isArray(sectionNames) ? sectionNames : [sectionNames];
 
@@ -435,6 +423,69 @@ function hasSection(content, sectionNames) {
 
     return pattern.test(content);
   });
+}
+
+function sectionBody(content, sectionNames) {
+  const names = Array.isArray(sectionNames) ? sectionNames : [sectionNames];
+
+  for (const sectionName of names) {
+    const escaped = sectionName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const match = content.match(new RegExp(`^#{1,6}\\s+${escaped}\\s*$`, "im"));
+    if (!match) continue;
+
+    const bodyStart = match.index + match[0].length;
+    const headingLevel = match[0].match(/^#+/)[0].length;
+    const nextSection = content
+      .slice(bodyStart)
+      .match(new RegExp(`^#{1,${headingLevel}}\\s+`, "m"));
+    const bodyEnd = nextSection ? bodyStart + nextSection.index : content.length;
+    return content.slice(bodyStart, bodyEnd).trim();
+  }
+
+  return "";
+}
+
+function validateArchetypeQuality(content, archetype, rootDir, filePath, warnings) {
+  if (archetype === "reference") {
+    return;
+  }
+
+  const procedure = sectionBody(content, ["Procedure", "Processo"]);
+  const hasActionableProcedure =
+    /^###\s+\d+\./m.test(procedure) ||
+    /^[-*]\s+\S/m.test(procedure) ||
+    /```[\s\S]*```/.test(procedure);
+
+  if (!hasActionableProcedure) {
+    addWarning(
+      warnings,
+      rootDir,
+      filePath,
+      `archetype \`${archetype}\` requires an actionable Procedure with ordered steps, checklists or executable examples.`
+    );
+  }
+
+  if (archetype !== "high-risk") {
+    return;
+  }
+
+  const lowerContent = content.toLocaleLowerCase();
+  const controls = [
+    [/autoriza|authoriz/, "authorization boundary"],
+    [/rollback|revert|reconcil/, "rollback or reconciliation"],
+    [/deterministic|determinístic|determinística/, "deterministic validation"]
+  ];
+
+  for (const [pattern, label] of controls) {
+    if (!pattern.test(lowerContent)) {
+      addWarning(
+        warnings,
+        rootDir,
+        filePath,
+        `archetype \`high-risk\` requires explicit ${label}.`
+      );
+    }
+  }
 }
 
 function addFailure(failures, rootDir, filePath, reason) {
@@ -524,14 +575,30 @@ async function validateSkill(rootDir, filePath, failures, warnings) {
     addFailure(failures, rootDir, filePath, "placeholder description is not allowed.");
   }
 
-  for (const sectionGroup of REQUIRED_OPERATIONAL_SKILL_SECTIONS) {
+  const archetype = frontmatter.data.metadata?.archetype;
+  if (archetype !== undefined && !Object.hasOwn(ARCHETYPE_REQUIRED_SKILL_SECTIONS, archetype)) {
+    addFailure(
+      failures,
+      rootDir,
+      filePath,
+      `metadata.archetype must be one of: ${Object.keys(ARCHETYPE_REQUIRED_SKILL_SECTIONS).join(", ")}.`
+    );
+  }
+
+  const requiredSections =
+    ARCHETYPE_REQUIRED_SKILL_SECTIONS[archetype] || REQUIRED_OPERATIONAL_SKILL_SECTIONS;
+
+  for (const sectionGroup of requiredSections) {
     if (!hasSection(content, sectionGroup)) {
-      addWarning(warnings, rootDir, filePath, `operational section group \`${sectionGroup.join(" | ")}\` is missing.`);
+      const prefix = archetype ? `archetype \`${archetype}\` section group` : "operational section group";
+      addWarning(warnings, rootDir, filePath, `${prefix} \`${sectionGroup.join(" | ")}\` is missing.`);
     }
   }
 
   const density = calculateDensity(content);
-  if (density < DENSITY_THRESHOLD) {
+  if (archetype) {
+    validateArchetypeQuality(content, archetype, rootDir, filePath, warnings);
+  } else if (density < DENSITY_THRESHOLD) {
     addWarning(warnings, rootDir, filePath, `Low density (<${DENSITY_THRESHOLD}%): ${density}% density. Consider moving reference content to references/ and adding executable procedure.`);
   }
 }
@@ -1240,13 +1307,14 @@ async function skillLifecycle(rootDir) {
     const frontmatter = parseFrontmatter(content);
     const skillName = path.basename(path.dirname(filePath));
     const density = calculateDensity(content);
+    const metadata = frontmatter?.data?.metadata || {};
 
     skills.push({
       skill: skillName,
-      status: frontmatter?.data?.status || "active",
-      owner: frontmatter?.data?.owner || "unknown",
-      created: frontmatter?.data?.created || "unknown",
-      updated: frontmatter?.data?.updated || "unknown",
+      status: metadata.status || frontmatter?.data?.status || "active",
+      owner: metadata.owner || frontmatter?.data?.owner || "unknown",
+      created: metadata.created || frontmatter?.data?.created || "unknown",
+      updated: metadata.updated || frontmatter?.data?.updated || "unknown",
       density: density,
       filePath: path.relative(rootDir, filePath)
     });
@@ -1276,8 +1344,8 @@ async function skillLifecycle(rootDir) {
   }
 
   console.log("");
-  console.log(pc.cyan("To update skill status, add \`status: [active|deprecated|archived]\` to frontmatter."));
-  console.log(pc.cyan("To add metadata, add \`owner\`, \`created\`, \`updated\` fields to frontmatter."));
+  console.log(pc.cyan("To update skill status, add \`metadata.status: [active|deprecated|archived]\` to frontmatter."));
+  console.log(pc.cyan("To add metadata, place \`owner\`, \`created\`, and \`updated\` under \`metadata\`."));
 }
 
 async function main() {

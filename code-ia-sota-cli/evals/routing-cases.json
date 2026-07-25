@@ -1,0 +1,669 @@
+{
+  "schema_version": "1.0.0",
+  "skills": [
+    {
+      "skill": "architecture-generator",
+      "cases": {
+        "clear_positive": "O PRD.md foi aprovado. Gere o ARCHITECTURE.md com componentes, integrações, dados e baseline de produção.",
+        "indirect_positive": "Os requisitos do produto estão fechados; precisamos transformar isso em uma implementação técnica coerente antes de planejar as fases.",
+        "negative": "Corrija apenas um erro de ortografia na palavra arquitetura deste parágrafo.",
+        "ambiguous": {
+          "prompt": "Defina a arquitetura técnica a partir do PRD aprovado e entregue também as vistas C4 correspondentes.",
+          "required_skills": [
+            "architecture-generator",
+            "c4-architecture"
+          ],
+          "allowed_skills": [
+            "architecture-generator",
+            "c4-architecture"
+          ],
+          "max_selected_skills": 2
+        },
+        "competitor": {
+          "prompt": "O ARCHITECTURE.md já está aprovado; gere somente os diagramas C4 em Mermaid.",
+          "skill": "c4-architecture"
+        },
+        "none": "Explique em uma frase o significado comum da palavra arquitetura."
+      }
+    },
+    {
+      "skill": "backend-resilience-by-design",
+      "cases": {
+        "clear_positive": "Implemente uma API de criação de pedidos com idempotência, transação, timeout, retry seguro e observabilidade.",
+        "indirect_positive": "Este serviço chama um provedor instável e não pode duplicar efeitos quando a mesma requisição chega duas vezes.",
+        "negative": "Renomeie a variável backendTitle para pageTitle sem mudar comportamento.",
+        "ambiguous": {
+          "prompt": "Implemente débito concorrente de créditos em PostgreSQL com locking, idempotência e recuperação segura.",
+          "required_skills": [
+            "backend-resilience-by-design",
+            "credit-system-transaction-management"
+          ],
+          "allowed_skills": [
+            "backend-resilience-by-design",
+            "credit-system-transaction-management"
+          ],
+          "max_selected_skills": 2
+        },
+        "competitor": {
+          "prompt": "Corrija exclusivamente a reserva e o reembolso atômico do ledger de créditos.",
+          "skill": "credit-system-transaction-management"
+        },
+        "none": "Liste três sinônimos de robusto."
+      }
+    },
+    {
+      "skill": "better-auth-best-practices",
+      "cases": {
+        "clear_positive": "Configure Better Auth com adapter PostgreSQL, sessões seguras, cookies e login OAuth no projeto TypeScript.",
+        "indirect_positive": "As sessões do Better Auth expiram de forma inconsistente e o callback do provedor social precisa ser corrigido.",
+        "negative": "Troque o texto do botão Entrar para Acessar sem alterar autenticação.",
+        "ambiguous": {
+          "prompt": "Integre Better Auth ao Next.js App Router usando cookies de sessão e Route Handlers.",
+          "required_skills": [
+            "better-auth-best-practices",
+            "nextjs-app-router-patterns"
+          ],
+          "allowed_skills": [
+            "better-auth-best-practices",
+            "nextjs-app-router-patterns"
+          ],
+          "max_selected_skills": 2
+        },
+        "competitor": {
+          "prompt": "Implemente checkout e portal de assinatura no Stripe; a autenticação existente não muda.",
+          "skill": "stripe-integration"
+        },
+        "none": "Explique a diferença entre autenticar e autorizar sem alterar código."
+      }
+    },
+    {
+      "skill": "c4-architecture",
+      "cases": {
+        "clear_positive": "Converta o ARCHITECTURE.md aprovado em diagramas C4 de Context, Container e Deployment usando Mermaid.",
+        "indirect_positive": "Precisamos de vistas visuais sincronizadas dos atores, sistemas, containers e relações descritos na arquitetura.",
+        "negative": "Ajuste a capitalização da sigla C4 em um título.",
+        "ambiguous": {
+          "prompt": "Revise a arquitetura existente e represente visualmente apenas os componentes e seus relacionamentos em C4.",
+          "required_skills": [
+            "c4-architecture"
+          ],
+          "allowed_skills": [
+            "c4-architecture",
+            "architecture-generator"
+          ],
+          "max_selected_skills": 2
+        },
+        "competitor": {
+          "prompt": "O PRD foi aprovado, mas ainda não existe ARCHITECTURE.md; defina primeiro a arquitetura técnica.",
+          "skill": "architecture-generator"
+        },
+        "none": "Diga qual número vem depois de três."
+      }
+    },
+    {
+      "skill": "chat-application-engineering",
+      "cases": {
+        "clear_positive": "Implemente uma aplicação de chat com streaming, persistência de mensagens, histórico e testes do fluxo conversacional.",
+        "indirect_positive": "As mensagens chegam em chunks duplicados, o optimistic state diverge e o histórico precisa sobreviver ao reload.",
+        "negative": "Corrija uma vírgula no texto que descreve o chat.",
+        "ambiguous": {
+          "prompt": "Crie a interface responsiva de mensagens e conecte-a ao streaming do chat com estados de loading e erro.",
+          "required_skills": [
+            "chat-application-engineering",
+            "frontend-design"
+          ],
+          "allowed_skills": [
+            "chat-application-engineering",
+            "frontend-design"
+          ],
+          "max_selected_skills": 2
+        },
+        "competitor": {
+          "prompt": "Redesenhe apenas o layout visual de um dashboard estático, sem mensagens ou fluxo conversacional.",
+          "skill": "frontend-design"
+        },
+        "none": "Sugira um nome curto para uma sala de conversa."
+      }
+    },
+    {
+      "skill": "credit-system-transaction-management",
+      "cases": {
+        "clear_positive": "Implemente débito, reserva, confirmação e reembolso de créditos com ledger auditável e locking em PostgreSQL.",
+        "indirect_positive": "Duas requisições concorrentes podem gastar o mesmo saldo e o retry não pode gerar lançamento duplicado.",
+        "negative": "Altere a cor do ícone que representa créditos.",
+        "ambiguous": {
+          "prompt": "Ao receber um webhook Stripe, credite o ledger uma única vez com transação e idempotência.",
+          "required_skills": [
+            "credit-system-transaction-management",
+            "stripe-integration"
+          ],
+          "allowed_skills": [
+            "credit-system-transaction-management",
+            "stripe-integration",
+            "backend-resilience-by-design"
+          ],
+          "max_selected_skills": 3
+        },
+        "competitor": {
+          "prompt": "Implemente somente o Checkout Session e valide a assinatura do webhook Stripe, sem alterar ledger.",
+          "skill": "stripe-integration"
+        },
+        "none": "Converta a palavra crédito para o plural."
+      }
+    },
+    {
+      "skill": "data-science",
+      "cases": {
+        "clear_positive": "Faça uma análise exploratória do dataset, auditando schema, missingness, duplicatas, segmentos e limitações.",
+        "indirect_positive": "Antes de modelar, precisamos entender cobertura, distribuições, mudanças de definição e hipóteses sustentadas pelos dados.",
+        "negative": "Formate o cabeçalho de uma tabela já pronta sem analisar os dados.",
+        "ambiguous": {
+          "prompt": "Explore os dados, defina o target e decida com evidência se vale treinar um modelo preditivo.",
+          "required_skills": [
+            "data-science"
+          ],
+          "allowed_skills": [
+            "data-science",
+            "ml"
+          ],
+          "max_selected_skills": 2
+        },
+        "competitor": {
+          "prompt": "Treine, valide e prepare o deploy de um classificador com análise de drift.",
+          "skill": "ml"
+        },
+        "none": "Ordene alfabeticamente os nomes destas três colunas."
+      }
+    },
+    {
+      "skill": "deployment-best-practices",
+      "cases": {
+        "clear_positive": "Prepare o deploy da aplicação de chat na Vercel com variáveis, migrations, CI/CD, monitoring e checklist de produção.",
+        "indirect_positive": "A aplicação está pronta localmente, mas faltam estratégia de release, secrets, observabilidade e rollback.",
+        "negative": "Atualize o texto Deploy concluído em um README.",
+        "ambiguous": {
+          "prompt": "Defina o processo de produção para Next.js, FastAPI, PostgreSQL e Nginx em uma única VPS com Docker Compose.",
+          "required_skills": [
+            "vps-docker-deploy"
+          ],
+          "allowed_skills": [
+            "deployment-best-practices",
+            "vps-docker-deploy"
+          ],
+          "max_selected_skills": 2
+        },
+        "competitor": {
+          "prompt": "Configure especificamente uma VPS única com Nginx e Docker Compose para Next.js, FastAPI e PostgreSQL.",
+          "skill": "vps-docker-deploy"
+        },
+        "none": "Traduza a palavra deployment para português."
+      }
+    },
+    {
+      "skill": "discovery-grill",
+      "cases": {
+        "clear_positive": "Revise criticamente o DISCOVERY.md, pressione premissas, reduza escopo e exponha riscos antes da aprovação.",
+        "indirect_positive": "A tese do produto parece ampla e precisamos testar se problema, público e proposta de valor realmente se sustentam.",
+        "negative": "Corrija somente a formatação do título Discovery.",
+        "ambiguous": {
+          "prompt": "Questione o discovery atual e, se estiver aprovado, indique o que ainda falta antes de produzir o PRD.",
+          "required_skills": [
+            "discovery-grill"
+          ],
+          "allowed_skills": [
+            "discovery-grill",
+            "prd-generator"
+          ],
+          "max_selected_skills": 2
+        },
+        "competitor": {
+          "prompt": "O DISCOVERY.md já está aprovado; transforme-o agora em requisitos, fluxos e métricas de produto.",
+          "skill": "prd-generator"
+        },
+        "none": "Defina a palavra descoberta em linguagem comum."
+      }
+    },
+    {
+      "skill": "frontend-design",
+      "cases": {
+        "clear_positive": "Crie uma interface responsiva e acessível com layout, tokens, componentes, estados e motion coerentes.",
+        "indirect_positive": "A tela funciona, mas a hierarquia visual, espaçamento, contraste e experiência mobile precisam ser redesenhados.",
+        "negative": "Renomeie uma variável interna de colorValue para themeColor sem mudar a interface.",
+        "ambiguous": {
+          "prompt": "Redesenhe a UI de mensagens do chat e valide responsividade, acessibilidade e estados de streaming.",
+          "required_skills": [
+            "frontend-design",
+            "chat-application-engineering"
+          ],
+          "allowed_skills": [
+            "frontend-design",
+            "chat-application-engineering"
+          ],
+          "max_selected_skills": 2
+        },
+        "competitor": {
+          "prompt": "Corrija apenas persistência, schema e streaming do chat; o visual não muda.",
+          "skill": "chat-application-engineering"
+        },
+        "none": "Escolha entre as palavras bonito e funcional para completar uma frase."
+      }
+    },
+    {
+      "skill": "harness-repair",
+      "cases": {
+        "clear_positive": "Audite estruturalmente o harness .agents para detectar drift, overlap, context bloat e boundaries incorretos.",
+        "indirect_positive": "As skills e workflows parecem competir entre si e o entrypoint talvez esteja carregando contexto demais.",
+        "negative": "Corrija um typo em uma única skill já identificada, sem revisar o restante do harness.",
+        "ambiguous": {
+          "prompt": "Compare skill-creator, skill-reviewer e harness-repair para decidir se há overlap estrutural no harness.",
+          "required_skills": [
+            "harness-repair"
+          ],
+          "allowed_skills": [
+            "harness-repair",
+            "skill-reviewer"
+          ],
+          "max_selected_skills": 2
+        },
+        "competitor": {
+          "prompt": "Revise somente a skill frontend-design e entregue um readiness check sem editar arquivos.",
+          "skill": "skill-reviewer"
+        },
+        "none": "Conte quantas letras existem na palavra harness."
+      }
+    },
+    {
+      "skill": "langgraph-agent-patterns",
+      "cases": {
+        "clear_positive": "Implemente um runtime Python com LangGraph StateGraph, especialistas, tool calling, checkpointing e streaming.",
+        "indirect_positive": "O agente precisa manter estado entre nós, pausar para tools e retomar com checkpoints persistidos.",
+        "negative": "Atualize o nome LangGraph em um comentário sem alterar o runtime.",
+        "ambiguous": {
+          "prompt": "Construa um backend de chat com FastAPI cujo streaming venha de um grafo LangGraph com memória.",
+          "required_skills": [
+            "langgraph-agent-patterns",
+            "chat-application-engineering"
+          ],
+          "allowed_skills": [
+            "langgraph-agent-patterns",
+            "chat-application-engineering",
+            "backend-resilience-by-design"
+          ],
+          "max_selected_skills": 3
+        },
+        "competitor": {
+          "prompt": "Implemente a persistência e a UI de um chat convencional, sem LangGraph ou runtime de agentes.",
+          "skill": "chat-application-engineering"
+        },
+        "none": "Explique o que é um grafo em matemática básica."
+      }
+    },
+    {
+      "skill": "ml",
+      "cases": {
+        "clear_positive": "Defina o target, prepare os dados, treine, valide e planeje o deploy seguro de um modelo preditivo.",
+        "indirect_positive": "Precisamos comparar modelos, controlar leakage, medir generalização e monitorar drift depois da publicação.",
+        "negative": "Calcule apenas a média de uma coluna já limpa.",
+        "ambiguous": {
+          "prompt": "Audite os dados e, se a qualidade permitir, treine e valide um modelo para prever churn.",
+          "required_skills": [
+            "data-science",
+            "ml"
+          ],
+          "allowed_skills": [
+            "data-science",
+            "ml"
+          ],
+          "max_selected_skills": 2
+        },
+        "competitor": {
+          "prompt": "Faça somente EDA, qualidade e comunicação de achados, sem treinar modelo.",
+          "skill": "data-science"
+        },
+        "none": "Expanda a sigla ML sem analisar dados."
+      }
+    },
+    {
+      "skill": "nextjs-app-router-patterns",
+      "cases": {
+        "clear_positive": "Implemente esta feature no Next.js App Router com Server Components, Route Handlers, cache e Suspense.",
+        "indirect_positive": "A página mistura estado cliente com data fetching no servidor e a revalidação não acontece após a Server Action.",
+        "negative": "Troque o texto Next.js por NextJS em uma nota sem alterar código.",
+        "ambiguous": {
+          "prompt": "Crie uma página responsiva no App Router com Server Components, loading boundary e formulário por Server Action.",
+          "required_skills": [
+            "nextjs-app-router-patterns",
+            "frontend-design"
+          ],
+          "allowed_skills": [
+            "nextjs-app-router-patterns",
+            "frontend-design"
+          ],
+          "max_selected_skills": 2
+        },
+        "competitor": {
+          "prompt": "Defina apenas tokens visuais, layout e acessibilidade de um mockup estático, sem Next.js.",
+          "skill": "frontend-design"
+        },
+        "none": "Diga qual é a próxima letra depois de N."
+      }
+    },
+    {
+      "skill": "openspec-bridge",
+      "cases": {
+        "clear_positive": "O projeto usa OpenSpec; encaminhe esta mudança formal para o fluxo oficial sem reimplementar comandos ou artefatos.",
+        "indirect_positive": "Precisamos decidir se esta fase do ROADMAP deve virar uma change no OpenSpec e qual comando oficial usar.",
+        "negative": "Corrija um link textual para OpenSpec sem iniciar mudança formal.",
+        "ambiguous": {
+          "prompt": "A arquitetura e o roadmap estão aprovados; decida quais entregas devem entrar em uma change formal do OpenSpec.",
+          "required_skills": [
+            "openspec-bridge"
+          ],
+          "allowed_skills": [
+            "openspec-bridge",
+            "roadmap-generator"
+          ],
+          "max_selected_skills": 2
+        },
+        "competitor": {
+          "prompt": "O ARCHITECTURE.md foi aprovado e OpenSpec não está ativo; gere somente o ROADMAP.md local.",
+          "skill": "roadmap-generator"
+        },
+        "none": "Coloque a palavra especificação no plural."
+      }
+    },
+    {
+      "skill": "prd-generator",
+      "cases": {
+        "clear_positive": "O DISCOVERY.md foi aprovado. Gere o PRD.md com escopo, fluxos, requisitos, métricas e critérios.",
+        "indirect_positive": "A tese de produto está validada; precisamos transformá-la em um contrato claro do que construir sem escolher tecnologia.",
+        "negative": "Formate uma lista existente no PRD sem revisar requisitos.",
+        "ambiguous": {
+          "prompt": "Revise as últimas dúvidas do discovery e produza o PRD somente se os gates estiverem satisfeitos.",
+          "required_skills": [
+            "discovery-grill"
+          ],
+          "allowed_skills": [
+            "discovery-grill",
+            "prd-generator"
+          ],
+          "max_selected_skills": 2
+        },
+        "competitor": {
+          "prompt": "O discovery ainda tem premissas frágeis; pressione escopo e riscos antes de escrever qualquer PRD.",
+          "skill": "discovery-grill"
+        },
+        "none": "Expanda a sigla PRD."
+      }
+    },
+    {
+      "skill": "quant",
+      "cases": {
+        "clear_positive": "Pesquise um sinal financeiro, construa o backtest sem look-ahead e avalie risco, custos e robustez estatística.",
+        "indirect_positive": "Queremos saber se esta estratégia sobrevive a custos, mudança de regime e validação fora da amostra.",
+        "negative": "Some os valores de uma carteira já fornecida, sem pesquisar estratégia.",
+        "ambiguous": {
+          "prompt": "Crie embeddings financeiros, teste seu poder preditivo e avalie uma estratégia com backtest sem leakage.",
+          "required_skills": [
+            "quant"
+          ],
+          "allowed_skills": [
+            "quant",
+            "ml"
+          ],
+          "max_selected_skills": 2
+        },
+        "competitor": {
+          "prompt": "Treine um classificador genérico de imagens, sem sinais, mercado, backtest ou risco financeiro.",
+          "skill": "ml"
+        },
+        "none": "Converta dez dólares usando uma taxa já fornecida."
+      }
+    },
+    {
+      "skill": "roadmap-generator",
+      "cases": {
+        "clear_positive": "O ARCHITECTURE.md foi aprovado. Gere o ROADMAP.md com fases, dependências, checkpoints e ordem de entrega.",
+        "indirect_positive": "A solução técnica está fechada; precisamos sequenciar a execução sem transformar tudo em backlog infinito.",
+        "negative": "Reordene alfabeticamente três títulos já existentes no roadmap.",
+        "ambiguous": {
+          "prompt": "Revise se a arquitetura está pronta e então converta-a em fases executáveis com dependências.",
+          "required_skills": [
+            "roadmap-generator"
+          ],
+          "allowed_skills": [
+            "architecture-generator",
+            "roadmap-generator"
+          ],
+          "max_selected_skills": 2
+        },
+        "competitor": {
+          "prompt": "O PRD está aprovado, mas ainda falta definir componentes, dados e integrações antes do roadmap.",
+          "skill": "architecture-generator"
+        },
+        "none": "Defina a palavra rota sem falar de software."
+      }
+    },
+    {
+      "skill": "skill-creator",
+      "cases": {
+        "clear_positive": "Crie uma nova skill em .agents/skills com frontmatter parse-safe, boundaries, procedimento e verificação.",
+        "indirect_positive": "Este procedimento recorrente deveria virar uma capability reutilizável e carregada sob demanda no harness.",
+        "negative": "Aplique a skill existente sem modificar nenhum SKILL.md.",
+        "ambiguous": {
+          "prompt": "Revise esta skill, proponha correções e depois aplique somente as melhorias aprovadas no SKILL.md.",
+          "required_skills": [
+            "skill-reviewer",
+            "skill-creator"
+          ],
+          "allowed_skills": [
+            "skill-reviewer",
+            "skill-creator"
+          ],
+          "max_selected_skills": 2
+        },
+        "competitor": {
+          "prompt": "Faça apenas um diagnóstico e readiness check desta skill, sem modificar arquivos.",
+          "skill": "skill-reviewer"
+        },
+        "none": "Escreva a palavra habilidade em inglês."
+      }
+    },
+    {
+      "skill": "skill-reviewer",
+      "cases": {
+        "clear_positive": "Revise esta skill existente quanto a parse safety, activation, boundaries, outputs e prontidão sem editá-la.",
+        "indirect_positive": "Quero saber se este SKILL.md está claro, operacional e bem delimitado antes de autorizar qualquer mudança.",
+        "negative": "Execute a skill existente em uma tarefa normal sem revisar seu conteúdo.",
+        "ambiguous": {
+          "prompt": "Compare duas skills vizinhas para detectar overlap local e entregue recomendações sem alterar o harness.",
+          "required_skills": [
+            "skill-reviewer"
+          ],
+          "allowed_skills": [
+            "skill-reviewer",
+            "harness-repair"
+          ],
+          "max_selected_skills": 2
+        },
+        "competitor": {
+          "prompt": "Audite AGENTS.md, workflows, subagents e várias skills para reparar drift estrutural do harness.",
+          "skill": "harness-repair"
+        },
+        "none": "Diga se a palavra review está em inglês."
+      }
+    },
+    {
+      "skill": "stripe-integration",
+      "cases": {
+        "clear_positive": "Implemente Stripe Checkout, customer portal, assinatura e webhook com verificação de assinatura.",
+        "indirect_positive": "O pagamento confirma no provedor, mas o evento pode repetir e o estado da assinatura precisa reconciliar corretamente.",
+        "negative": "Troque o ícone da bandeira do cartão sem mudar pagamentos.",
+        "ambiguous": {
+          "prompt": "Ao confirmar a assinatura Stripe, credite tokens uma única vez em um ledger transacional.",
+          "required_skills": [
+            "stripe-integration",
+            "credit-system-transaction-management"
+          ],
+          "allowed_skills": [
+            "stripe-integration",
+            "credit-system-transaction-management",
+            "backend-resilience-by-design"
+          ],
+          "max_selected_skills": 3
+        },
+        "competitor": {
+          "prompt": "Corrija somente débito e reembolso de créditos internos; não há Stripe nem pagamento externo.",
+          "skill": "credit-system-transaction-management"
+        },
+        "none": "Conte quantas letras há na palavra Stripe."
+      }
+    },
+    {
+      "skill": "systematic-debugging",
+      "cases": {
+        "clear_positive": "Este teste começou a falhar. Reproduza, rastreie a causa raiz, valide uma hipótese e só então proponha a correção.",
+        "indirect_positive": "O comportamento diverge da spec e ainda não sabemos em qual etapa o estado fica incorreto.",
+        "negative": "Implemente uma feature nova já especificada, sem bug ou comportamento inesperado.",
+        "ambiguous": {
+          "prompt": "Reproduza este bug, escreva o teste que falha, corrija a causa raiz e mantenha a suíte verde.",
+          "required_skills": [
+            "systematic-debugging",
+            "test-driven-development"
+          ],
+          "allowed_skills": [
+            "systematic-debugging",
+            "test-driven-development"
+          ],
+          "max_selected_skills": 2
+        },
+        "competitor": {
+          "prompt": "Implemente uma regra de negócio nova em RED-GREEN-REFACTOR; não existe bug anterior para diagnosticar.",
+          "skill": "test-driven-development"
+        },
+        "none": "Explique o significado comum da palavra depurar."
+      }
+    },
+    {
+      "skill": "tech-stack-decision",
+      "cases": {
+        "clear_positive": "Compare e escolha framework, runtime, banco, ORM e estratégia de testes para este SaaS com requisitos ainda abertos.",
+        "indirect_positive": "Antes da arquitetura precisamos resolver trade-offs de stack, versões suportadas e custo operacional.",
+        "negative": "Atualize uma dependência já escolhida para a versão exata indicada no lockfile.",
+        "ambiguous": {
+          "prompt": "Decida a stack restante e use as decisões para preparar a arquitetura técnica do produto.",
+          "required_skills": [
+            "tech-stack-decision"
+          ],
+          "allowed_skills": [
+            "tech-stack-decision",
+            "architecture-generator"
+          ],
+          "max_selected_skills": 2
+        },
+        "competitor": {
+          "prompt": "A stack e o PRD já estão aprovados; produza agora o ARCHITECTURE.md sem reabrir tecnologias.",
+          "skill": "architecture-generator"
+        },
+        "none": "Liste duas linguagens de programação sem recomendar uma stack."
+      }
+    },
+    {
+      "skill": "test-driven-development",
+      "cases": {
+        "clear_positive": "Implemente esta regra de negócio em RED-GREEN-REFACTOR, começando por um teste que falha pelo motivo esperado.",
+        "indirect_positive": "Precisamos alterar um parser com edge cases e garantir que a regressão fique coberta antes do código.",
+        "negative": "Corrija somente um arquivo Markdown sem comportamento testável.",
+        "ambiguous": {
+          "prompt": "Investigue o bug reproduzível e use o caso mínimo como teste vermelho antes da correção.",
+          "required_skills": [
+            "systematic-debugging",
+            "test-driven-development"
+          ],
+          "allowed_skills": [
+            "systematic-debugging",
+            "test-driven-development"
+          ],
+          "max_selected_skills": 2
+        },
+        "competitor": {
+          "prompt": "Diagnostique por que este sistema está lento sem implementar correção ou lógica nova.",
+          "skill": "systematic-debugging"
+        },
+        "none": "Expanda a sigla TDD."
+      }
+    },
+    {
+      "skill": "verification-before-completion",
+      "cases": {
+        "clear_positive": "Antes de concluir esta mudança multi-arquivo, compare o objetivo, revise o diff, execute checks e declare riscos residuais.",
+        "indirect_positive": "A implementação parece pronta, mas precisamos de evidência de testes, escopo e arquivos alterados antes do handoff.",
+        "negative": "Responda uma pergunta conceitual simples sem alterar arquivos.",
+        "ambiguous": {
+          "prompt": "Revise a correção de uma API crítica, incluindo diff, testes, idempotência e riscos operacionais antes de concluir.",
+          "required_skills": [
+            "verification-before-completion"
+          ],
+          "allowed_skills": [
+            "verification-before-completion",
+            "backend-resilience-by-design"
+          ],
+          "max_selected_skills": 2
+        },
+        "competitor": {
+          "prompt": "Projete resiliência de uma integração externa ainda não implementada; não estamos no fechamento da tarefa.",
+          "skill": "backend-resilience-by-design"
+        },
+        "none": "Confirme se dois mais dois é quatro."
+      }
+    },
+    {
+      "skill": "vertical-slice-modular-monolith",
+      "cases": {
+        "clear_positive": "Defina boundaries de features e vertical slices para um monólito modular, reduzindo acoplamento entre módulos.",
+        "indirect_positive": "O SaaS virou uma pasta por camada compartilhada e precisamos recuperar ownership e dependências por domínio.",
+        "negative": "Mova um arquivo dentro do mesmo módulo sem alterar boundaries.",
+        "ambiguous": {
+          "prompt": "Projete a arquitetura do SaaS como monólito modular, definindo módulos e contratos entre vertical slices.",
+          "required_skills": [
+            "vertical-slice-modular-monolith"
+          ],
+          "allowed_skills": [
+            "vertical-slice-modular-monolith",
+            "architecture-generator"
+          ],
+          "max_selected_skills": 2
+        },
+        "competitor": {
+          "prompt": "Gere o ARCHITECTURE.md completo a partir do PRD aprovado sem foco específico em modular monolith.",
+          "skill": "architecture-generator"
+        },
+        "none": "Explique vertical e horizontal em uma frase."
+      }
+    },
+    {
+      "skill": "vps-docker-deploy",
+      "cases": {
+        "clear_positive": "Configure uma VPS única com Next.js, FastAPI LangGraph, PostgreSQL e Nginx usando Docker Compose seguro.",
+        "indirect_positive": "Precisamos colocar toda a stack em um servidor, com TLS, rede interna, volumes, health checks e processo de atualização.",
+        "negative": "Corrija o nome de um serviço em um diagrama sem alterar deploy.",
+        "ambiguous": {
+          "prompt": "Prepare deploy, secrets, monitoring e rollback para a stack completa em uma única VPS com Docker Compose.",
+          "required_skills": [
+            "vps-docker-deploy"
+          ],
+          "allowed_skills": [
+            "vps-docker-deploy",
+            "deployment-best-practices"
+          ],
+          "max_selected_skills": 2
+        },
+        "competitor": {
+          "prompt": "Faça o checklist de deploy de uma aplicação Next.js na Vercel, sem VPS, Nginx ou Docker Compose.",
+          "skill": "deployment-best-practices"
+        },
+        "none": "Expanda a sigla VPS."
+      }
+    }
+  ]
+}

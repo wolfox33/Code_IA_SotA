@@ -2,6 +2,7 @@
 name: harness-repair
 description: "Diagnosticar problemas estruturais do harness .agents/. Use quando o usuário pedir análise de arquitetura do harness, detecção de drift, overlap entre skills/workflows/subagents, context bloat ou plano de reparo sem modificar arquivos automaticamente."
 metadata:
+  archetype: reference
   model: inherit
   version: "1.0.0"
   author: "Custom Stack"
@@ -182,11 +183,6 @@ Produza relatório seguindo o template em `references/report-template.md`. Omiti
 - Plano de reparo usa etapas pequenas com critérios de verificação
 - Diagnóstico, planejamento e mutação estão separados
 - Futuras etapas como scripts ou workflows foram diferidas quando não eram necessárias
-
-> **Skill log**
-> - [2026-05-11] Skill criada como Stage 3 do PRD de manutenção do harness, após `skill-creator` e `skill-reviewer`.
-> - [2026-05-11] Stage 6 adicionou objetivo explícito para alinhar a validação estrutural do harness.
-> - [2026-05-11] Refatorada: conteúdo referencial movido para `references/` com arquivos divididos por especialidade.
 
 ## References
 

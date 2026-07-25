@@ -4,6 +4,10 @@ Conteúdo referencial de quality bar para skill-creator.
 
 ## Quality bar
 
+O contrato deve ser avaliado pelo arquétipo declarado: `reference` prioriza constraints e saída
+verificável, `task` exige procedimento executável e `high-risk` exige invariantes e controles de
+falha explícitos. Skills sem arquétipo permanecem compatíveis com o contrato legado.
+
 Uma boa skill deve ter:
 
 - **Razão clara para existir**: resolve um tipo de tarefa recorrente e reconhecível

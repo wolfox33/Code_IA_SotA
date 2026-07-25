@@ -2,6 +2,7 @@
 name: frontend-design
 description: "Use quando a tarefa criar, alterar ou revisar UI visual concreta: layout, componentes, responsividade, acessibilidade, motion, tokens ou documentação de design system em `.agents/project/context-design.md`."
 metadata:
+  archetype: task
   model: inherit
   version: "1.0.0"
   author: "Custom Stack"
@@ -162,12 +163,6 @@ Para mudança visual significativa, validar por screenshot/browser em desktop e 
 - Critique/polish foi aplicado proporcionalmente ao impacto visual
 - Screenshot/browser foi usado para UI significativa quando disponível
 - Checklist pre-delivery completado
-
-> **Skill log**
-> - [2026-05-11] Skill criada com padrões de design frontend.
-> - [2026-05-11] Stage 6 (Batch 6) adicionou seções operacionais faltantes e removeu emoji de heading Objetivo.
-> - [2026-05-11] Refatorada: conteúdo referencial movido para `references/frontend-design.md` para aumentar densidade.
-> - [2026-06-05] Incorporado design intent, critique/polish, estados visuais e validação visual proporcional sem adotar fluxo externo obrigatório.
 
 ## References
 

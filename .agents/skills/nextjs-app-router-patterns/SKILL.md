@@ -2,6 +2,7 @@
 name: nextjs-app-router-patterns
 description: "Use quando a tarefa alterar implementação Next.js App Router: Server/Client Components, Server Actions, Route Handlers, cache/revalidation, streaming/Suspense, loading/error boundaries ou data fetching."
 metadata:
+  archetype: task
   model: inherit
   version: "1.0.0"
   author: "Custom Stack"
@@ -135,11 +136,6 @@ export default function Error({ error }: { error: Error }) {
 - Streaming com Suspense está implementado
 - Caching é apropriado para o caso de uso
 - Error boundaries e loading states existem
-
-> **Skill log**
-> - [2026-05-11] Skill criada com padrões de Next.js App Router.
-> - [2026-05-11] Stage 6 (Batch 7) adicionou seções operacionais faltantes e removeu emoji de heading Objetivo.
-> - [2026-05-11] Refatorada: conteúdo referencial movido para `references/` com arquivos divididos por especialidade.
 
 ## References
 

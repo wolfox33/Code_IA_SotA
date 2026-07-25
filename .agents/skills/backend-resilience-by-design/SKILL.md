@@ -1,7 +1,8 @@
 ---
 name: backend-resilience-by-design
-description: "Use durante implementação e revisão de backend quando a tarefa envolver APIs, serviços, banco, integrações externas, fluxos críticos ou validação antes de concluir; aplica resiliência desde o design e valida idempotência, transações, race conditions, timeouts, retries seguros, circuit breakers, rate limiting, caching, paginação, observabilidade, health checks, degradação graciosa e segurança operacional."
+description: "Use durante implementação e revisão de backend quando a tarefa envolver resiliência operacional de APIs, serviços, banco, integrações externas ou fluxos críticos; aplica idempotência, transações, race conditions, timeouts, retries seguros, circuit breakers, rate limiting, caching, paginação, observabilidade, health checks, degradação graciosa e segurança operacional. Nao use para diagnostico generico de bug nem quando o foco principal for Better Auth, Stripe ou ledger de creditos."
 metadata:
+  archetype: high-risk
   model: inherit
   version: "1.0.0"
   author: "Custom Stack"
@@ -37,6 +38,12 @@ Aplicar resiliência backend durante o desenvolvimento, não apenas como checkli
 - A mudança for uma edição mecânica sem alteração de comportamento, dados, tráfego, integração ou erro.
 - A tarefa exigir apenas checklist de deploy, secrets, rollback, backups e ambiente; nesse caso prefira uma skill de production readiness se existir.
 - A tarefa for exclusivamente segurança de dependências, pentest ou compliance, sem implementação backend concreta.
+
+## Invariants
+
+- Authorization boundaries devem ser verificadas antes de efeitos externos ou persistentes.
+- Falhas parciais devem permitir rollback seguro ou reconciliação explícita.
+- Retries, timeouts e circuit breakers devem ser cobertos por validação determinística.
 
 ## Procedure
 
@@ -178,8 +185,3 @@ Ao aplicar esta skill, entregue ou registre:
 - A description deixa claro que a skill serve tanto para implementação quanto validação.
 - O procedimento cobre consistência, dependências externas, abuso, performance e observabilidade.
 - A validação final força revisão de duplicidade, concorrência, falha externa, carga, abuso e logs.
-
-
-> **Skill log**
-> - [2026-05-05] Skill criada para aplicar resiliência backend durante desenvolvimento e também servir como validador antes da conclusão.
-> - [2026-05-11] Stage 6 alinhou o heading de saída ao contrato canônico `Output contracts`.

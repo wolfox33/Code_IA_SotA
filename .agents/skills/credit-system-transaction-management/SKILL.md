@@ -2,6 +2,7 @@
 name: credit-system-transaction-management
 description: "Use quando a tarefa alterar ledger ou operações críticas de créditos/tokens: débito, crédito, reembolso, reserva, idempotência, locking, audit trail ou concorrência em PostgreSQL/Drizzle."
 metadata:
+  archetype: high-risk
   model: inherit
   version: "1.0.0"
   author: "Custom Stack"
@@ -53,6 +54,21 @@ Ao aplicar esta skill, entregue ou registre:
 - Audit trail completo
 - Funções de reconciliação de saldo
 - Tests de cenários concorrentes
+
+## Invariants
+
+- Nenhum débito pode produzir saldo negativo fora de uma regra explicitamente autorizada.
+- Cada operação com efeito financeiro deve ser idempotente e deixar audit trail reconciliável.
+- A leitura, validação, alteração de saldo e gravação do ledger devem compartilhar a mesma
+  transação e política de locking.
+- A autorização da operação deve ser verificada antes do débito, e falhas devem reverter todos
+  os efeitos parciais.
+
+## Pitfalls
+
+- Não confiar apenas em checagem de saldo fora da transação; concorrência pode causar double spend.
+- Não tratar retry como nova operação sem chave de idempotência e reconciliação.
+- Não aceitar divergência silenciosa entre saldo materializado e soma do ledger.
 
 ## Procedure
 
@@ -138,13 +154,9 @@ export async function reconcileBalance(userId) {
 - Idempotency keys são verificados antes de executar
 - Locking (pessimistic ou optimistic) está implementado
 - Audit trail loga todas as operações
+- Falhas e retries têm rollback/reconciliação verificáveis por testes determinísticos
 - Funções de reconciliação existem
 - Tests de cenários concorrentes estão implementados
-
-> **Skill log**
-> - [2026-05-11] Skill criada com padrões de sistema de créditos.
-> - [2026-05-11] Stage 6 (Batch 7) adicionou seções operacionais faltantes e removeu emoji de heading Objetivo.
-> - [2026-05-11] Refatorada: conteúdo referencial movido para `references/` com arquivos divididos por especialidade.
 
 ## References
 

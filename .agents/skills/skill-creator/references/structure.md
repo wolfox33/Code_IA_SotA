@@ -4,6 +4,11 @@ Conteúdo referencial de estrutura recomendada para skill-creator.
 
 ## Estrutura recomendada
 
+Quando o contrato usar `metadata.archetype`, selecione a estrutura mínima do arquétipo:
+`reference` não precisa de `Procedure` detalhado; `task` mantém o contrato operacional completo;
+`high-risk` acrescenta `Invariants` e `Pitfalls` além de autorização, rollback e validação
+determinística proporcionais ao risco.
+
 Use esta estrutura como baseline. Se uma skill simples não precisar de uma seção dedicada de invariantes, incorpore os invariantes no procedimento ou na verificação sem criar texto vazio.
 
 ```markdown

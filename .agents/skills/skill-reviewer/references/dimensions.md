@@ -4,6 +4,10 @@ Conteúdo referencial de review dimensions e severity levels para skill-reviewer
 
 ## Review dimensions
 
+Quando presente, `metadata.archetype` altera o checklist: `reference` não deve ser penalizada por
+ausência de procedimento de implementação; `task` deve manter o contrato operacional completo;
+`high-risk` deve incluir invariantes, pitfalls, autorização, rollback e validação determinística.
+
 Revise cada skill nestas dimensões:
 
 - **Frontmatter**: delimitadores `---`, `name`, `description`, metadata útil e YAML simples.

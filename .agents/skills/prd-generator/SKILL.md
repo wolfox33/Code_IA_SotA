@@ -1,7 +1,8 @@
 ---
 name: prd-generator
-description: "Use quando `DISCOVERY.md` estiver aprovado e for necessario gerar ou revisar `PRD.md`; esta skill transforma tese de produto em escopo, fluxos, requisitos e metricas sem escolher tecnologia."
+description: "Use quando `DISCOVERY.md` estiver aprovado e for necessario gerar ou revisar `PRD.md`, transformando a tese em escopo, fluxos, requisitos e metricas. Nao use para pressionar premissas ou revisar Discovery antes da aprovacao."
 metadata:
+  archetype: task
   model: inherit
   version: "1.0.0"
   author: "Custom Stack"
@@ -85,6 +86,3 @@ Ao aplicar esta skill, entregue ou registre:
 - `PRD.md` pode ser lido sem conhecer stack.
 - O documento define produto, escopo e sucesso com clareza.
 - A entrada usada foi um discovery aprovado.
-
-> **Skill log**
-> - [2026-06-01] Criada para gerar PRD a partir de discovery aprovado sem contaminar o documento com arquitetura.

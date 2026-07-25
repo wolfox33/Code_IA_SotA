@@ -1,7 +1,8 @@
 ---
 name: systematic-debugging
-description: "Use para bugs, testes falhando, regressao ou comportamento inesperado; exige reproducao, rastreamento de causa raiz e validacao de hipotese antes de corrigir."
+description: "Use para diagnosticar bugs, regressao, testes falhando ou comportamento inesperado: reproduza o problema, rastreie a causa raiz e valide uma hipotese antes de propor a correcao. Nao use apenas para implementar uma regra nova quando nao ha falha ou regressao a investigar."
 metadata:
+  archetype: task
   model: inherit
   version: "1.0.0"
   author: "Custom Stack"
@@ -89,8 +90,3 @@ Ao aplicar esta skill, entregue ou registre:
 - Causa raiz foi declarada.
 - Hipotese foi validada antes do fix.
 - Teste/comando demonstra que o bug nao ocorre mais.
-
-> **Skill log**
-> - [2026-04-25] Criada para disciplinar investigacao de bugs e falhas sem impor overhead a mudancas simples.
-> - [2026-05-11] Stage 6 (Batch 8) adicionou seção Output contracts faltante.
-> - [2026-06-04] Refatorada: adicionado fechamento à seção Verification.

@@ -2,6 +2,7 @@
 name: stripe-integration
 description: "Use quando a tarefa tocar integração Stripe diretamente: checkout, prices/products, webhooks, customer portal, assinaturas, pagamentos, billing ou testes com Stripe CLI."
 metadata:
+  archetype: high-risk
   model: inherit
   version: "1.0.0"
   author: "Custom Stack"
@@ -52,6 +53,17 @@ Ao aplicar esta skill, entregue ou registre:
 - Idempotência implementada para evitar processamento duplicado
 - Database transactions para atomicidade
 - Tests com Stripe CLI
+
+## Invariants
+
+- Authorization e verificação de assinatura devem ocorrer antes de efeitos de billing.
+- Webhooks repetidos devem ser idempotentes e permitir rollback ou reconciliação do estado.
+- Fluxos de pagamento devem ter validação determinística para sucesso, falha e retry.
+
+## Pitfalls
+
+- Não confiar no redirect do cliente como confirmação de pagamento.
+- Não processar webhook sem assinatura, idempotência e reconciliação.
 
 ## Procedure
 

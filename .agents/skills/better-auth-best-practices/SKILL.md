@@ -2,6 +2,7 @@
 name: better-auth-best-practices
 description: "Use quando a tarefa implementar, configurar ou corrigir Better Auth diretamente: adapters, sessões, cookies, OAuth, email/password, plugins, hooks ou integração TypeScript com banco/framework."
 metadata:
+  archetype: reference
   model: inherit
   version: "1.0.0"
   author: "Custom Stack"
@@ -142,11 +143,6 @@ export const authClient = createAuthClient<typeof auth>({
 - Session management está configurado
 - Plugins foram adicionados e schema atualizado
 - Client integration tem type safety
-
-> **Skill log**
-> - [2026-05-11] Skill criada com padrões de Better Auth.
-> - [2026-05-11] Stage 6 (Batch 7) adicionou seções operacionais faltantes e removeu emoji de heading Objetivo.
-> - [2026-05-11] Refatorada: conteúdo referencial movido para `references/better-auth-best-practices.md` para aumentar densidade.
 
 ## References
 

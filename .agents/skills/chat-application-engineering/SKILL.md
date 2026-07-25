@@ -2,6 +2,7 @@
 name: chat-application-engineering
 description: "Use quando a tarefa implementar, alterar ou revisar aplicações de chat: UI de mensagens, Vercel AI SDK UI, APIs, schema, streaming/realtime, persistência, testes ou performance de fluxos conversacionais."
 metadata:
+  archetype: task
   model: inherit
   version: "1.0.0"
   author: "Custom Stack"
@@ -109,6 +110,7 @@ Ao aplicar esta skill, entregue ou registre apenas os itens relevantes ao escopo
 - `references/api/` - APIs de chat, autenticação, validação e rate limiting.
 - `references/schema/` - Schema PostgreSQL/Drizzle, relationships, indexes e migrations.
 - `references/realtime/` - SSE, WebSockets, streaming, optimistic updates, retry e recursos longos.
+- `references/realtime/resources/optimistic-updates.md` é a fonte canônica do guia detalhado de optimistic updates.
 - `references/testing/` - Unit, integration, E2E, mocks, streaming e concorrência.
 - `references/performance/` - Caching, queries, code splitting, virtualização e monitoring.
 
@@ -121,6 +123,3 @@ Ao aplicar esta skill, entregue ou registre apenas os itens relevantes ao escopo
 - AI SDK UI foi usado apenas quando o projeto realmente usa `@ai-sdk/react`.
 - Testes/checks foram adicionados ou justificados conforme risco.
 - Otimizações foram guiadas por medição ou sintoma concreto.
-
-> **Skill log**
-> - [2026-06-05] Criada para consolidar as antigas skills especializadas de chat em um ponto de entrada único para engenharia de chat.

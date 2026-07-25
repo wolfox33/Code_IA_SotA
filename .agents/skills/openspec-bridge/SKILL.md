@@ -2,6 +2,7 @@
 name: openspec-bridge
 description: "Use quando o harness precisar decidir, inicializar ou encaminhar trabalho para OpenSpec sem reimplementar seus comandos, estrutura ou artefatos; atua como ponte entre ROADMAP/contexto local e o fluxo oficial OpenSpec."
 metadata:
+  archetype: task
   model: inherit
   version: "1.1.0"
   author: "Custom Stack"
@@ -114,8 +115,3 @@ Ao aplicar esta skill, entregue ou registre:
 - Nao foi criada spec paralela competindo com OpenSpec.
 - A mudanca ficou alinhada ao roadmap ou contexto aprovado.
 - O proximo passo ficou claro e acionavel.
-
-> **Skill log**
-> - [2026-06-01] Criada como `openspec-generator` para ligar roadmap aprovado ao fluxo de mudancas OpenSpec antes da implementacao.
-> - [2026-06-04] Atualizada para o workflow OPSX: inicializacao com `openspec init`, uso de comandos `/opsx:*` reais e abandono da descricao linear antiga.
-> - [2026-06-05] Renomeada para `openspec-bridge` e reposicionada como ponte para OpenSpec, nao como gerador ou substituto da ferramenta oficial.

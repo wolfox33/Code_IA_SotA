@@ -1,7 +1,8 @@
 ---
 name: architecture-generator
-description: "Use quando `PRD.md` estiver aprovado e for necessario produzir `ARCHITECTURE.md`; esta skill define a implementacao tecnica e o baseline de producao sem reabrir escopo de produto."
+description: "Use quando `PRD.md` estiver aprovado e for necessario produzir `ARCHITECTURE.md`, definindo a implementacao tecnica e o baseline de producao sem reabrir escopo de produto. Nao use para gerar diagramas C4 a partir de um `ARCHITECTURE.md` ja aprovado."
 metadata:
+  archetype: task
   model: inherit
   version: "1.0.0"
   author: "Custom Stack"
@@ -94,6 +95,3 @@ Ao aplicar esta skill, entregue ou registre:
 - `ARCHITECTURE.md` cobre stack, infra, dados, auth, billing e operacao.
 - O baseline de producao esta explicito.
 - O documento nao virou roadmap nem PRD tecnico.
-
-> **Skill log**
-> - [2026-06-01] Criada para gerar arquitetura production-shaped a partir de PRD aprovado.

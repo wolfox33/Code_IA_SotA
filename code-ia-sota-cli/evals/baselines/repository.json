@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0.0",
+  "portable": {
+    "catalog": {
+      "skill_count": 27,
+      "name_chars": 523,
+    "description_chars": 6154,
+      "relative_path_chars": 1171,
+    "component_chars": 7848,
+    "component_approximate_tokens": 1962,
+    "serialized_chars": 8902,
+    "serialized_approximate_tokens": 2226,
+      "skills": [
+        {
+          "name": "architecture-generator",
+          "description_chars": 249,
+          "relative_path": ".agents/skills/architecture-generator/SKILL.md"
+        },
+        {
+          "name": "backend-resilience-by-design",
+          "description_chars": 485,
+          "relative_path": ".agents/skills/backend-resilience-by-design/SKILL.md"
+        },
+        {
+          "name": "better-auth-best-practices",
+          "description_chars": 192,
+          "relative_path": ".agents/skills/better-auth-best-practices/SKILL.md"
+        },
+        {
+          "name": "c4-architecture",
+          "description_chars": 309,
+          "relative_path": ".agents/skills/c4-architecture/SKILL.md"
+        },
+        {
+          "name": "chat-application-engineering",
+          "description_chars": 203,
+          "relative_path": ".agents/skills/chat-application-engineering/SKILL.md"
+        },
+        {
+          "name": "credit-system-transaction-management",
+          "description_chars": 187,
+          "relative_path": ".agents/skills/credit-system-transaction-management/SKILL.md"
+        },
+        {
+          "name": "data-science",
+          "description_chars": 187,
+          "relative_path": ".agents/skills/data-science/SKILL.md"
+        },
+        {
+          "name": "deployment-best-practices",
+          "description_chars": 203,
+          "relative_path": ".agents/skills/deployment-best-practices/SKILL.md"
+        },
+        {
+          "name": "discovery-grill",
+          "description_chars": 220,
+          "relative_path": ".agents/skills/discovery-grill/SKILL.md"
+        },
+        {
+          "name": "frontend-design",
+          "description_chars": 206,
+          "relative_path": ".agents/skills/frontend-design/SKILL.md"
+        },
+        {
+          "name": "harness-repair",
+          "description_chars": 251,
+          "relative_path": ".agents/skills/harness-repair/SKILL.md"
+        },
+        {
+          "name": "langgraph-agent-patterns",
+          "description_chars": 188,
+          "relative_path": ".agents/skills/langgraph-agent-patterns/SKILL.md"
+        },
+        {
+          "name": "ml",
+          "description_chars": 166,
+          "relative_path": ".agents/skills/ml/SKILL.md"
+        },
+        {
+          "name": "nextjs-app-router-patterns",
+          "description_chars": 202,
+          "relative_path": ".agents/skills/nextjs-app-router-patterns/SKILL.md"
+        },
+        {
+          "name": "openspec-bridge",
+          "description_chars": 217,
+          "relative_path": ".agents/skills/openspec-bridge/SKILL.md"
+        },
+        {
+          "name": "prd-generator",
+          "description_chars": 224,
+          "relative_path": ".agents/skills/prd-generator/SKILL.md"
+        },
+        {
+          "name": "quant",
+          "description_chars": 248,
+          "relative_path": ".agents/skills/quant/SKILL.md"
+        },
+        {
+          "name": "roadmap-generator",
+          "description_chars": 198,
+          "relative_path": ".agents/skills/roadmap-generator/SKILL.md"
+        },
+        {
+          "name": "skill-creator",
+          "description_chars": 210,
+          "relative_path": ".agents/skills/skill-creator/SKILL.md"
+        },
+        {
+          "name": "skill-reviewer",
+          "description_chars": 224,
+          "relative_path": ".agents/skills/skill-reviewer/SKILL.md"
+        },
+        {
+          "name": "stripe-integration",
+          "description_chars": 169,
+          "relative_path": ".agents/skills/stripe-integration/SKILL.md"
+        },
+        {
+          "name": "systematic-debugging",
+          "description_chars": 271,
+          "relative_path": ".agents/skills/systematic-debugging/SKILL.md"
+        },
+        {
+          "name": "tech-stack-decision",
+          "description_chars": 186,
+          "relative_path": ".agents/skills/tech-stack-decision/SKILL.md"
+        },
+        {
+          "name": "test-driven-development",
+          "description_chars": 253,
+          "relative_path": ".agents/skills/test-driven-development/SKILL.md"
+        },
+        {
+          "name": "verification-before-completion",
+          "description_chars": 289,
+          "relative_path": ".agents/skills/verification-before-completion/SKILL.md"
+        },
+        {
+          "name": "vertical-slice-modular-monolith",
+          "description_chars": 184,
+          "relative_path": ".agents/skills/vertical-slice-modular-monolith/SKILL.md"
+        },
+        {
+          "name": "vps-docker-deploy",
+          "description_chars": 233,
+          "relative_path": ".agents/skills/vps-docker-deploy/SKILL.md"
+        }
+      ]
+    },
+    "loaded_content": {
+      "skill_files": {
+        "count": 27,
+        "characters": 144906,
+        "bytes": 147122,
+        "approximate_tokens": 36227
+      },
+      "references": {
+        "count": 114,
+        "characters": 257173,
+        "bytes": 260848,
+        "approximate_tokens": 64294
+      }
+    }
+  },
+  "environment": {
+    "root_path_chars": 20,
+    "absolute_path_chars": 1738,
+    "absolute_component_chars": 8415,
+    "absolute_component_approximate_tokens": 2104
+  }
+}

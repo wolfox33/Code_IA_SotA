@@ -2,6 +2,7 @@
 name: skill-reviewer
 description: "Revisar skills existentes do harness .agents/. Use quando o usuário pedir diagnóstico, auditoria, checklist de qualidade, priorização de melhorias ou validação de uma ou mais skills sem modificar automaticamente os arquivos."
 metadata:
+  archetype: reference
   model: inherit
   version: "1.0.0"
   author: "Custom Stack"
@@ -38,6 +39,20 @@ Avaliar uma ou mais skills quanto a parse safety, ativação, boundaries, contra
 - A tarefa exigir scripts determinísticos de validação
 - A tarefa for apenas aplicar uma skill existente em um problema de produto
 - A tarefa envolver diagnóstico multi-artefato ou reparo estrutural do harness; use `harness-repair`
+
+## Revisão por arquétipo
+
+Quando `metadata.archetype` existir, avalie o contrato correspondente em vez de exigir o mesmo
+formato universal para todas as skills:
+
+- `reference`: confirme objetivo, ativação, não uso, output e verificação; procedimento detalhado
+  é opcional quando a skill entrega conhecimento e constraints.
+- `task`: confirme o fluxo operacional completo e seus critérios de saída e verificação.
+- `high-risk`: além do contrato de tarefa, exija invariantes, pitfalls, autorização, rollback e
+  validação determinística proporcionais ao risco.
+
+Skills sem arquétipo continuam no contrato legado e devem ser avaliadas sem presumir uma migração
+completa.
 
 ## Output contracts
 
@@ -106,10 +121,6 @@ Produza relatório seguindo o template em `references/report-template.md`. Omiti
 - Achados têm severidade, evidência, impacto e recomendação
 - Diagnóstico foi separado de reparo
 
-> **Skill log**
-> - [2026-05-11] Skill criada como Stage 2 do PRD de manutenção do harness, baseada no padrão canônico de `skill-creator`.
-> - [2026-05-11] Stage 6 adicionou objetivo explícito para alinhar a validação estrutural do harness.
-> - [2026-05-11] Refatorada: conteúdo referencial movido para `references/` com arquivos divididos por especialidade.
 
 ## References
 

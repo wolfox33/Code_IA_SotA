@@ -2,6 +2,7 @@
 name: tech-stack-decision
 description: "Use quando a tarefa exigir decisão explícita de tecnologia, versão, framework, runtime, banco, ORM, ferramenta de teste ou migração de stack para SaaS/app com requisitos ainda em aberto."
 metadata:
+  archetype: task
   model: inherit
   version: "1.0.0"
   author: "Custom Stack"

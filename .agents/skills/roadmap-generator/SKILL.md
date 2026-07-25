@@ -2,6 +2,7 @@
 name: roadmap-generator
 description: "Use quando `ARCHITECTURE.md` estiver aprovado e for necessario gerar `ROADMAP.md`; esta skill converte a arquitetura em fases de execucao, dependencias e ordem de entrega sem virar backlog infinito."
 metadata:
+  archetype: task
   model: inherit
   version: "1.0.0"
   author: "Custom Stack"
@@ -93,6 +94,3 @@ Ao aplicar esta skill, entregue ou registre:
 - O documento nao virou backlog infinito nem cronograma corporativo.
 - As fases respeitam dependencias tecnicas reais.
 - Fases concluidas foram marcadas e a fase atual reflete o estado real de entrega.
-
-> **Skill log**
-> - [2026-06-01] Criada para converter arquitetura aprovada em roadmap de execucao enxuto.

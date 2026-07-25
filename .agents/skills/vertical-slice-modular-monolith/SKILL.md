@@ -2,6 +2,7 @@
 name: vertical-slice-modular-monolith
 description: "Use quando a tarefa definir ou revisar arquitetura modular de SaaS/app web: boundaries de features, vertical slices, modular monolith, acoplamento entre módulos ou refactor estrutural."
 metadata:
+  archetype: task
   model: inherit
   version: "1.0.0"
   author: "Custom Stack"

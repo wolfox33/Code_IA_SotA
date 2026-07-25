@@ -2,6 +2,7 @@
 name: ml
 description: "Use quando a tarefa envolver modelagem de machine learning: definição de target, preparação de dados, treino, validação, análise de drift ou deploy seguro de modelos."
 metadata:
+  archetype: task
   model: inherit
   version: "1.0.0"
   author: "Custom Stack"

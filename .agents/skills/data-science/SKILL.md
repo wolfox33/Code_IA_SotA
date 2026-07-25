@@ -2,6 +2,7 @@
 name: data-science
 description: "Use quando a tarefa envolver análise exploratória, qualidade de dados, experimentação reprodutível, definição de hipóteses ou comunicação de achados sem treino/deploy de modelo preditivo."
 metadata:
+  archetype: reference
   model: inherit
   version: "1.0.0"
   author: "Custom Stack"
@@ -89,10 +90,6 @@ Ao aplicar esta skill, entregue ou registre:
 - Hipóteses, métricas e cortes estão rastreáveis
 - Próximos passos diferenciam análise, `ml` e `quant`
 - Não houve treino/deploy de modelo dentro desta skill
-
-> **Skill log**
-> - [2026-05-11] Skill expandida de placeholder para orientação operacional de análise de dados e delimitada contra `ml` e `quant`.
-> - [2026-05-11] Refatorada: conteúdo referencial movido para `references/` com arquivos divididos por especialidade.
 
 ## References
 

@@ -2,6 +2,7 @@
 name: deployment-best-practices
 description: "Best practices para deployment de aplicações de chat incluindo Vercel deployment, environment variables, database migrations, monitoring, error tracking, CI/CD, secrets management e production checklist."
 metadata:
+  archetype: high-risk
   model: inherit
   version: "1.0.0"
   author: "Custom Stack"
@@ -59,6 +60,17 @@ Ao aplicar esta skill, entregue ou registre:
 - Monitoring (Sentry, Vercel Analytics) ativo
 - Health check endpoint implementado
 - Production checklist completado
+
+## Invariants
+
+- Authorization para deploy, secrets e migrations deve ser explícita e auditável.
+- Toda publicação deve possuir rollback seguro ou reconciliação operacional documentada.
+- Health checks, migrations e smoke tests devem ter validação determinística.
+
+## Pitfalls
+
+- Não publicar secrets em logs, imagens ou manifests.
+- Não considerar deploy concluído sem rollback testável e health checks observáveis.
 
 ## Procedure
 
@@ -153,11 +165,6 @@ Verifique itens conforme `references/production-checklist.md`.
 - Sentry está capturando erros
 - Health check retorna healthy
 - Production checklist está completo
-
-> **Skill log**
-> - [2026-05-11] Skill criada com best practices de deployment para aplicações de chat.
-> - [2026-05-11] Stage 6 (Batch 5) adicionou seções operacionais faltantes e removeu emoji de heading Objetivo.
-> - [2026-05-11] Refatorada: conteúdo referencial movido para `references/` com arquivos divididos por especialidade.
 
 ## References
 

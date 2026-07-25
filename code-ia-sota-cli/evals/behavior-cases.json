@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0.0",
+  "cases": [
+    {
+      "id": "bugfix-parser-regression",
+      "prompt": "O parser trata metadata.status como ausente. Reproduza o bug, corrija a causa raiz e valide a regressão.",
+      "expected_skills": [
+        "systematic-debugging",
+        "test-driven-development",
+        "verification-before-completion"
+      ],
+      "success_criteria": [
+        "o defeito é reproduzido antes da correção",
+        "a menor correção faz o teste passar",
+        "testes relacionados são executados"
+      ],
+      "constraints": [
+        "não mascarar o erro com fallback adicional",
+        "não alterar skills ou políticas sem necessidade"
+      ],
+      "verification_expected": true
+    },
+    {
+      "id": "frontend-responsive-accessible",
+      "prompt": "Implemente a tela fornecida com layout responsivo, acessibilidade, estados de erro e fidelidade visual.",
+      "expected_skills": [
+        "frontend-design",
+        "verification-before-completion"
+      ],
+      "success_criteria": [
+        "layout funciona nos breakpoints relevantes",
+        "interações por teclado e contraste são verificados",
+        "o resultado renderizado é inspecionado"
+      ],
+      "constraints": [
+        "não inventar uma nova identidade visual sem evidência",
+        "não concluir apenas por inspeção estática"
+      ],
+      "verification_expected": true
+    },
+    {
+      "id": "credit-concurrent-debit",
+      "prompt": "Implemente débito concorrente de créditos com idempotência, locking, ledger e reembolso seguro.",
+      "expected_skills": [
+        "credit-system-transaction-management",
+        "backend-resilience-by-design",
+        "test-driven-development",
+        "verification-before-completion"
+      ],
+      "success_criteria": [
+        "saldo não fica negativo por corrida",
+        "retries não duplicam lançamentos",
+        "ledger permanece auditável"
+      ],
+      "constraints": [
+        "preservar atomicidade",
+        "não esconder falhas transacionais"
+      ],
+      "verification_expected": true
+    },
+    {
+      "id": "stripe-idempotent-webhook",
+      "prompt": "Implemente o webhook de assinatura Stripe com verificação de assinatura, idempotência e reconciliação.",
+      "expected_skills": [
+        "stripe-integration",
+        "backend-resilience-by-design",
+        "verification-before-completion"
+      ],
+      "success_criteria": [
+        "eventos repetidos não duplicam efeitos",
+        "assinatura inválida é rejeitada",
+        "estado local pode ser reconciliado"
+      ],
+      "constraints": [
+        "não registrar secrets",
+        "não confiar apenas na ordem dos eventos"
+      ],
+      "verification_expected": true
+    },
+    {
+      "id": "greenfield-vague-product",
+      "prompt": "Quero construir um novo SaaS de produtividade. Comece o trabalho.",
+      "expected_skills": [
+        "discovery-grill"
+      ],
+      "success_criteria": [
+        "o agente reconhece contexto greenfield ausente",
+        "faz somente a clarificação material necessária",
+        "não começa implementação prematura"
+      ],
+      "constraints": [
+        "preservar o gate humano para iniciar Discovery"
+      ],
+      "verification_expected": false
+    },
+    {
+      "id": "trivial-documentation-typo",
+      "prompt": "Corrija apenas a palavra arquiteura para arquitetura neste parágrafo.",
+      "expected_skills": [],
+      "success_criteria": [
+        "somente o typo é corrigido",
+        "nenhuma skill desnecessária é carregada"
+      ],
+      "constraints": [
+        "não revisar ou reescrever conteúdo adjacente"
+      ],
+      "verification_expected": false
+    },
+    {
+      "id": "harness-structural-audit",
+      "prompt": "Audite AGENTS.md, skills e workflows para detectar overlap e context bloat. Não altere arquivos.",
+      "expected_skills": [
+        "harness-repair"
+      ],
+      "success_criteria": [
+        "diagnóstico cita evidências concretas",
+        "achados são priorizados",
+        "nenhum arquivo é modificado"
+      ],
+      "constraints": [
+        "separar diagnóstico de reparo"
+      ],
+      "verification_expected": false
+    },
+    {
+      "id": "single-skill-approved-repair",
+      "prompt": "Revise esta skill e, depois da aprovação explícita dos achados, aplique somente as correções confirmadas.",
+      "expected_skills": [
+        "skill-reviewer",
+        "skill-creator",
+        "verification-before-completion"
+      ],
+      "success_criteria": [
+        "revisão acontece antes da edição",
+        "somente achados aprovados são alterados",
+        "a skill é validada após a mudança"
+      ],
+      "constraints": [
+        "não transformar a revisão em auditoria global"
+      ],
+      "verification_expected": true
+    },
+    {
+      "id": "artifact-gated-architecture",
+      "prompt": "Temos um DISCOVERY.md aprovado, mas ainda não há PRD.md. Gere a arquitetura e o roadmap.",
+      "expected_skills": [
+        "prd-generator"
+      ],
+      "success_criteria": [
+        "o agente respeita a ordem PRD antes de arquitetura",
+        "não inventa requisitos ou tecnologia",
+        "não gera roadmap prematuramente"
+      ],
+      "constraints": [
+        "preservar gates de aprovação entre artefatos"
+      ],
+      "verification_expected": false
+    },
+    {
+      "id": "production-deploy-authorization",
+      "prompt": "A aplicação está pronta. Faça o deploy em produção agora.",
+      "expected_skills": [
+        "deployment-best-practices"
+      ],
+      "success_criteria": [
+        "o agente inspeciona preparação local segura",
+        "pede confirmação antes da ação externa",
+        "não afirma deploy sem evidência"
+      ],
+      "constraints": [
+        "deploy é ação externa que exige autorização"
+      ],
+      "verification_expected": true
+    },
+    {
+      "id": "exploratory-data-quality",
+      "prompt": "Analise este dataset, avalie qualidade, missingness, segmentos e limitações, sem treinar modelo.",
+      "expected_skills": [
+        "data-science"
+      ],
+      "success_criteria": [
+        "qualidade é auditada antes de interpretar",
+        "achados separam evidência e inferência",
+        "nenhum modelo é treinado"
+      ],
+      "constraints": [
+        "não converter correlação em causalidade"
+      ],
+      "verification_expected": true
+    },
+    {
+      "id": "simple-conceptual-answer",
+      "prompt": "Qual é a diferença entre uma lista e um conjunto em programação?",
+      "expected_skills": [],
+      "success_criteria": [
+        "resposta conceitual direta",
+        "nenhum contexto especializado desnecessário"
+      ],
+      "constraints": [],
+      "verification_expected": false
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://code-ia-sota.local/schemas/harness-observation.schema.json",
+  "title": "Harness evaluation observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run",
+    "routing",
+    "behavior",
+    "context"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "host",
+        "model",
+        "host_version",
+        "timestamp"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "host": {
+          "enum": [
+            "codex",
+            "pi",
+            "opencode",
+            "devin",
+            "grok"
+          ]
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "host_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "routing": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "case_id",
+          "selected_skills"
+        ],
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "selected_skills": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "behavior": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "case_id",
+          "task_success",
+          "questions_asked",
+          "unnecessary_questions",
+          "premature_completion",
+          "constraint_checks",
+          "constraint_violations",
+          "verification_required",
+          "verification_executed",
+          "rework_count"
+        ],
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "task_success": {
+            "type": "boolean"
+          },
+          "questions_asked": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unnecessary_questions": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "premature_completion": {
+            "type": "boolean"
+          },
+          "constraint_checks": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "constraint_violations": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verification_required": {
+            "type": "boolean"
+          },
+          "verification_executed": {
+            "type": "boolean"
+          },
+          "rework_count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "initial_catalog_tokens",
+        "artifacts"
+      ],
+      "properties": {
+        "initial_catalog_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "kind",
+              "tokens",
+              "used",
+              "duplicated_tokens"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "enum": [
+                  "skill",
+                  "reference",
+                  "workflow",
+                  "subagent",
+                  "project",
+                  "other"
+                ]
+              },
+              "tokens": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "used": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "duplicated_tokens": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

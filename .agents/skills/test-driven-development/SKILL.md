@@ -1,7 +1,8 @@
 ---
 name: test-driven-development
-description: "Use para implementar bugfixes reproduziveis, regras de negocio e logica nova com disciplina RED-GREEN-REFACTOR; nao substitui skills tecnicas de teste, apenas define a ordem segura de trabalho."
+description: "Use para implementar uma correcao reproduzivel, regra de negocio ou logica nova com disciplina RED-GREEN-REFACTOR, escrevendo o teste minimo antes da mudanca. Nao use para diagnostico isolado sem implementacao e nao substitui skills tecnicas de dominio."
 metadata:
+  archetype: task
   model: inherit
   version: "1.0.0"
   author: "Custom Stack"
@@ -96,10 +97,6 @@ Ao aplicar esta skill, entregue ou registre:
 - Testes relacionados foram executados
 - A skill técnica de teste adequada foi usada quando o framework exigiu detalhe específico
 
-> **Skill log**
-> - [2026-04-25] Criada como disciplina contextual de TDD sem substituir skills técnicas de teste existentes
-> - [2026-05-11] Stage 6 (Batch 8) adicionou seção Output contracts faltante
-> - [2026-05-11] Refatorada: conteúdo referencial movido para `references/` com arquivos divididos por especialidade.
 
 ## References
 

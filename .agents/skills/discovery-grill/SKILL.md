@@ -1,7 +1,8 @@
 ---
 name: discovery-grill
-description: "Use quando houver `DISCOVERY.md` em elaboracao ou revisao; esta skill pressiona premissas, reduz escopo e expõe riscos antes de aprovar o discovery."
+description: "Use quando houver `DISCOVERY.md` em elaboracao ou revisao e for preciso pressionar premissas, reduzir escopo e expor riscos antes da aprovacao. Nao use para gerar ou revisar `PRD.md` a partir de um Discovery ja aprovado."
 metadata:
+  archetype: reference
   model: inherit
   version: "1.0.0"
   author: "Custom Stack"
@@ -96,7 +97,3 @@ Ao aplicar esta skill, entregue ou registre:
 - O resultado deixa claro ao humano se deve aprovar, iterar ou matar a ideia.
 - A skill operou como loop de refinamento, nao como parecer unico e terminal.
 - A skill nao invadiu PRD, arquitetura ou roadmap.
-
-> **Skill log**
-> - [2026-06-01] Criada para reforcar a aprovacao de discovery em workflow de desenvolvimento de produto com OpenSpec.
-> - [2026-06-04] Atualizada para exigir checkpoint humano e loop iterativo de refinamento antes de `DISCOVERY.md Approved`.

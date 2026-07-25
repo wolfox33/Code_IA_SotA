@@ -2,6 +2,7 @@
 name: skill-creator
 description: "Criar, modificar e melhorar skills do harness .agents/. Use quando o usuário pedir uma nova skill, otimizar uma skill existente, padronizar SKILL.md, definir contratos de saída ou iterar uma skill com feedback."
 metadata:
+  archetype: reference
   model: inherit
   version: "1.0.0"
   author: "Custom Stack"
@@ -37,6 +38,21 @@ Criar, modificar e melhorar skills do harness `.agents/` com estrutura parse-saf
 - Usuário pedir auditoria ampla do harness inteiro
 - Usuário pedir execução de código sem envolver skills
 - A mudança pertencer claramente ao `AGENTS.md`, a um workflow ou a um subagent
+
+## Arquétipos de contrato
+
+Ao criar ou modificar uma skill, classifique-a no frontmatter com
+`metadata.archetype` somente quando o contrato estiver decidido:
+
+- `reference`: conhecimento, restrições e orientação reutilizável; exige objetivo, ativação,
+  não uso, contrato de saída e verificação, sem forçar um procedimento de implementação.
+- `task`: execução de uma mudança delimitada; usa o contrato operacional completo com objetivo,
+  ativação, não uso, saída, procedimento e verificação.
+- `high-risk`: tarefa com efeitos financeiros, dados críticos, segurança ou concorrência; usa o
+  contrato de tarefa e explicita invariantes e pitfalls operacionais.
+
+Skills sem `metadata.archetype` permanecem no contrato legado durante uma migração gradual. Não
+classifique uma skill por domínio; o arquétipo descreve o tipo de trabalho e o nível de risco.
 
 ## Output contracts
 
@@ -87,6 +103,9 @@ Trate a skill como procedimento operacional reutilizável, não como prompt, tut
 ### 4. Escrever frontmatter parse-safe
 
 Use YAML simples seguindo as diretrizes em `references/frontmatter.md`.
+
+Se a skill tiver arquétipo aprovado, adicione `archetype: reference`, `task` ou `high-risk` dentro
+de `metadata`; mantenha o valor simples e entre aspas quando necessário.
 
 ### 5. Escrever o corpo do SKILL.md
 
@@ -169,10 +188,6 @@ Repita até:
 - Anti-patterns relevantes foram verificados
 - Se aplicável, testes foram executados e passaram
 
-> **Skill log**
-> - [2026-04-24] Skill criada baseada em skill-creator original, simplificada para harness .agents/
-> - [2026-05-11] Refatorada: conteúdo referencial movido para `references/` com arquivos divididos por especialidade.
-> - [2026-06-04] Incorporado padrão de skill como procedimento operacional reutilizável: invariantes e outputs concretos, detalhes de framework em `references/`.
 
 ## References
 

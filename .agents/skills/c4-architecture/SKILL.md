@@ -1,7 +1,8 @@
 ---
 name: c4-architecture
-description: "Use quando for preciso representar visualmente a arquitetura de um projeto em diagramas C4 (Context, Container, Component, Deployment, Dynamic) em Mermaid, como vista derivada do ARCHITECTURE.md; mantem a representacao visual sincronizada com as decisoes tecnicas sem virar fonte da verdade paralela."
+description: "Use quando `ARCHITECTURE.md` estiver aprovado e for preciso representar sua arquitetura em diagramas C4 (Context, Container, Component, Deployment, Dynamic) em Mermaid, mantendo a vista visual sincronizada sem virar fonte da verdade paralela. Nao use para produzir `ARCHITECTURE.md` nem para escolher a stack."
 metadata:
+  archetype: task
   model: inherit
   version: "1.0.0"
   author: "Custom Stack"
@@ -109,6 +110,3 @@ Ao aplicar esta skill, entregue ou registre:
 ## Attribution
 
 A base de conhecimento em `references/` (sintaxe, anti-patterns e padroes avancados) foi adaptada de `softaworks/agent-toolkit` (skill `c4-architecture`), reescrita para o formato e o modelo de integracao deste harness.
-
-> **Skill log**
-> - [2026-06-13] Criada como vista visual derivada do ARCHITECTURE.md, integrada ao fluxo OpenSpec, com piso no nivel Component.

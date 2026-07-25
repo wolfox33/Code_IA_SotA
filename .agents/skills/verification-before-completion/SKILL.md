@@ -1,7 +1,8 @@
 ---
 name: verification-before-completion
-description: "Use antes de concluir tarefas significativas para revisar objetivo, diff, testes/checks executados e riscos residuais; nao exige validacao formal para tarefas triviais."
+description: "Use antes de concluir uma tarefa significativa ja implementada para revisar objetivo, diff, testes/checks executados e riscos residuais. Nao use como roteamento primario durante diagnostico, auditoria ou planejamento sem mudanca para concluir; tarefas triviais nao exigem validacao formal."
 metadata:
+  archetype: task
   model: inherit
   version: "1.0.0"
   author: "Custom Stack"
@@ -86,10 +87,6 @@ Ao aplicar esta skill, entregue ou registre:
 - Riscos residuais estão claros
 - O usuário consegue saber o estado final sem ver logs do terminal
 
-> **Skill log**
-> - [2026-04-25] Criada para fechamento verificável de tarefas significativas sem impor overhead a consultas simples
-> - [2026-05-11] Stage 6 (Batch 8) adicionou seção Output contracts faltante
-> - [2026-05-11] Refatorada: conteúdo referencial movido para `references/` com arquivos divididos por especialidade.
 
 ## References
 

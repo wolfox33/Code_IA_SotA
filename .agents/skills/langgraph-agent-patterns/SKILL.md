@@ -2,6 +2,7 @@
 name: langgraph-agent-patterns
 description: "Use quando a tarefa implementar runtime Python com LangGraph: StateGraph, especialistas, tool calling, middleware, checkpointing, streaming do grafo, memória ou boundary FastAPI do agente."
 metadata:
+  archetype: task
   model: inherit
   version: "2.1.0"
   author: "Custom Stack"
@@ -157,11 +158,6 @@ async def agent_endpoint(request: AgentRequest, user = Depends(get_current_user)
 - Checkpointing PostgreSQL está configurado
 - Boundary FastAPI é fino e não decide fluxo
 - Exemplos de código estão em `references/`
-
-> **Skill log**
-> - [2026-05-11] Skill criada com padrões de LangGraph para agentes Python.
-> - [2026-06-04] Refatorada: exemplos de código movidos para references/ para reduzir densidade de 393 para ~250 linhas.
-> - [2026-06-04] Corrigida: versão LangGraph 1.2.4, removidas referências incorretas a create_react_agent (API não existe em LangGraph), especialistas implementados como nós ou subgrafos.
 
 ## References
 

@@ -2,6 +2,7 @@
 name: vps-docker-deploy
 description: "Use ao configurar deploy em VPS única com Next.js frontend, FastAPI com LangGraph backend, PostgreSQL e Nginx orquestrados via Docker Compose; consulta o padrão de referência para regras detalhadas de segurança, estrutura e processo."
 metadata:
+  archetype: high-risk
   model: inherit
   version: "1.0.0"
   author: "Custom Stack"
@@ -51,6 +52,17 @@ Ao aplicar esta skill, entregue ou registre:
 - PostgreSQL não exposto publicamente
 - SSL configurado
 - Firewall ativo
+
+## Invariants
+
+- Authorization para acesso à VPS, secrets e publicação deve ser explícita e auditável.
+- Toda alteração deve ter rollback seguro ou reconciliação operacional documentada.
+- Deploy, health checks e smoke tests devem ser validados de forma determinística.
+
+## Pitfalls
+
+- Não expor portas, secrets ou credenciais fora do boundary operacional necessário.
+- Não remover a versão anterior antes de confirmar health checks e rollback.
 
 ## Procedure
 
@@ -128,12 +140,6 @@ Confirme que:
 - SSL está configurado
 - Firewall está ativo
 
-> **Skill log**
-> - [2026-05-11] Skill criada como padrão de infraestrutura para VPS única
-> - [2026-05-11] Stage 6 (Batch 2) moveu conteúdo referencial para references/ e adicionou procedure executável para reduzir bloat
-> - [2026-05-11] Stage 6 (Batch 8) adicionou seção Output contracts faltante
-> - [2026-05-11] Refatorada: conteúdo referencial movido para `references/` com arquivos divididos por especialidade.
-> - [2026-06-04] Refatorada: adicionados comandos essenciais ao Procedure para torná-lo auto-suficiente.
 
 ## References
 

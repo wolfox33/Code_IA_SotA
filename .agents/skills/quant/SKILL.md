@@ -2,6 +2,7 @@
 name: quant
 description: "Use quando a tarefa envolver pesquisa quantitativa, sinais, estratégias, backtests, risco, validação estatística, representation learning, embeddings financeiros ou análise de performance financeira sem foco principal em deploy de modelo preditivo."
 metadata:
+  archetype: reference
   model: inherit
   version: "1.0.0"
   author: "Custom Stack"
