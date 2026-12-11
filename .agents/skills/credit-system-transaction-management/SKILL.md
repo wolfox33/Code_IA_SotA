@@ -38,7 +38,7 @@ Fornecer database transactions (ACID), idempotency patterns, locking strategies 
 ## Do not use this skill when
 
 - A tarefa só menciona créditos como texto de UI, pricing ou copy
-- O foco é checkout/webhook Stripe sem alterar ledger; use a skill Stripe
+- O foco é checkout ou webhook do provedor sem alteração no ledger. Siga o contrato da integração e use `backend-resilience-by-design` se houver risco de efeitos duplicados ou falhas parciais.
 - Não há saldo, transação, concorrência, auditoria ou garantia de consistência
 - Sistema é single-user ou protótipo sem risco de double spend
 - Accuracy não é crítica para o comportamento solicitado

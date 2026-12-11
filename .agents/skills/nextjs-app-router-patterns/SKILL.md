@@ -4,7 +4,7 @@ description: "Use quando a tarefa alterar implementação Next.js App Router: Se
 metadata:
   archetype: task
   model: inherit
-  version: "1.0.0"
+  version: "2.0.0"
   author: "Custom Stack"
   category: "development"
   complexity: 5
@@ -20,128 +20,56 @@ metadata:
 
 # Next.js App Router Patterns
 
-Guia completo de patterns e best practices para Next.js 16 App Router.
-
 ## Objetivo
 
-Fornecer Server vs Client Components quando usar cada um, Server Actions patterns, Route Handlers for APIs, Streaming & Suspense for performance, Error boundaries e loading states, Data fetching strategies, Caching patterns.
+Alterar rotas e fluxos no App Router preservando os contratos de renderização, dados e cache da versão instalada.
 
 ## Use this skill when
 
-- Criar ou alterar rotas, layouts, pages ou components no App Router
-- Decidir Server Component vs Client Component por causa de dados, estado ou browser APIs
-- Implementar Server Actions, Route Handlers, cache/revalidation ou data fetching
-- Adicionar streaming/Suspense, `loading.tsx`, `error.tsx` ou boundaries
-- Corrigir bug específico de App Router, rendering, cache ou hydration
+- Decidir limites entre servidor e cliente em rotas ou layouts.
+- Alterar leitura de dados, Server Actions, Route Handlers ou invalidação de cache.
+- Ajustar streaming, loading, recuperação de erro ou hidratação.
 
 ## Do not use this skill when
 
-- A tarefa só menciona React/frontend sem Next.js App Router
-- Usando Next.js Pages Router (legacy), SPA puro sem SSR ou outro framework
-- A mudança é puramente visual; use `frontend-design`
-- A mudança é backend externo, banco, billing, auth ou infra sem Route Handler/Server Action
+- O projeto usa Pages Router ou outro framework.
+- A tarefa é de composição visual ou comportamento de interface. Use `frontend-design` para esse aspecto.
 
 ## Output contracts
 
-Ao aplicar esta skill, entregue ou registre:
-
-- Server Components por default
-- Client Components apenas quando necessário
-- Server Actions para mutations
-- Route Handlers para APIs
-- Streaming com Suspense boundaries
-- Error boundaries e loading states
-- Caching patterns apropriados
+- Fronteira servidor/cliente e contrato de entrada e saída adequados ao fluxo alterado.
+- Política de dados e atualização explícita para as leituras ou mutações afetadas.
+- Estados de carregamento e recuperação proporcionais às esperas e falhas do fluxo.
 
 ## Procedure
 
-### 1. Escolher tipo de componente
+### 1. Confirmar o ambiente e a fronteira
 
-Use Server Component por default. Use Client Component apenas para:
-- State (useState, useReducer)
-- Browser APIs (window, document)
-- Event handlers (onClick, onChange)
-- React hooks personalizados
+- Confira a versão instalada de Next.js e as opções relevantes em `next.config.*`, em especial Cache Components. Preserve o modelo em uso ao corrigir uma rota.
+- Mantenha o acesso a dados privados e credenciais no servidor. Envie ao cliente apenas os dados autorizados que a interface usa. Isole estado interativo, eventos e APIs do navegador na menor fronteira cliente que resolva o fluxo.
 
-### 2. Implementar data fetching em Server Components
+### 2. Definir leitura e mutação
 
-```typescript
-async function PostsPage() {
-  const posts = await db.select().from(posts)
-  return <div>{posts.map(post => <PostCard key={post.id} post={post} />)}</div>
-}
-```
+- Escolha Server Action para uma mutação ligada à interface e Route Handler quando houver um contrato HTTP. Use a lógica de domínio existente. Valide entradas e a autorização aplicável na fronteira.
+- Defina quando a próxima leitura deve observar uma mudança. Use a referência de cache para escolher a invalidação conforme a versão, o escopo dos dados e a tolerância a conteúdo antigo.
 
-### 3. Implementar streaming com Suspense
+### 3. Tratar espera e falhas
 
-```typescript
-export default function DashboardPage() {
-  return (
-    <div>
-      <UserInfo />
-      <Suspense fallback={<SkeletonPosts />}>
-        <Posts />
-      </Suspense>
-    </div>
-  )
-}
-```
-
-### 4. Implementar Server Actions
-
-```typescript
-'use server'
-export async function createPost(formData: FormData) {
-  const session = await auth.api.getSession({ headers: await headers() })
-  if (!session) throw new Error('Unauthorized')
-  await db.insert(posts).values({ title: formData.get('title'), userId: session.user.id })
-  revalidatePath('/posts')
-}
-```
-
-### 5. Implementar Route Handlers
-
-```typescript
-export async function GET(req: NextRequest) {
-  const session = await auth.api.getSession({ headers: req.headers })
-  if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  const posts = await db.select().from(posts).where(eq(posts.userId, session.user.id))
-  return NextResponse.json({ posts })
-}
-```
-
-### 6. Configurar caching
-
-```typescript
-const data = await fetch('https://api.example.com/data', {
-  next: { revalidate: 3600 }, // Cache por 1 hora
-})
-```
-
-### 7. Implementar error boundaries
-
-```typescript
-// error.tsx
-export default function Error({ error }: { error: Error }) {
-  return <div>Error: {error.message}</div>
-}
-```
+- Use Suspense ou `loading.tsx` quando o dado em espera puder ser isolado. Modele falhas esperadas como resultados do fluxo e use `error.tsx` para recuperação de erros inesperados por segmento.
 
 ## Verification
 
-- Server Components são usados por default
-- Client Components têm 'use client' apenas quando necessário
-- Server Actions têm autenticação e validação
-- Route Handlers têm autenticação e ownership check
-- Streaming com Suspense está implementado
-- Caching é apropriado para o caso de uso
-- Error boundaries e loading states existem
+- A rota ou ação foi exercitada por seu ponto de entrada normal.
+- Fronteiras servidor/cliente e estados de espera e erro afetados foram conferidos.
+- Entradas inválidas e acesso indevido são tratados quando há mudança de contrato.
+- A atualização aparece para o usuário no momento esperado. Dados privados mantêm o escopo de usuário ou tenant.
+- Tipos, opções e assinaturas correspondem à versão do Next.js usada no projeto.
 
 ## References
 
-Conteúdo referencial detalhado, patterns e exemplos estão disponíveis em:
-- `references/components.md` - Component patterns (Server vs Client, composition patterns)
-- `references/data-fetching.md` - Data fetching patterns (direct async, parallel, streaming)
-- `references/server-actions.md` - Server Actions patterns (form submission, programmatic)
-- `references/route-handlers.md` - Route Handlers patterns (API routes, dynamic routes)
-- `references/caching.md` - Caching patterns (fetch cache, unstable_cache, revalidation)
+- [Componentes e boundaries](references/components.md)
+- [Leitura de dados e streaming](references/data-fetching.md)
+- [Server Actions](references/server-actions.md)
+- [Route Handlers](references/route-handlers.md)
+- [Cache e invalidação](references/caching.md)
+- [Modern Web Guidance](../frontend-design/references/modern-web-guidance.md) para decisões que dependem do navegador.

@@ -1,97 +1,48 @@
 ---
 name: architecture-generator
-description: "Use quando `PRD.md` estiver aprovado e for necessario produzir `ARCHITECTURE.md`, definindo a implementacao tecnica e o baseline de producao sem reabrir escopo de produto. Nao use para gerar diagramas C4 a partir de um `ARCHITECTURE.md` ja aprovado."
+description: "Decida stack, fronteiras entre módulos ou arquitetura de um projeto ou alteração técnica. Use os requisitos e as convenções existentes para escolher a menor solução viável e registrar trade-offs."
 metadata:
   archetype: task
-  model: inherit
-  version: "1.0.0"
-  author: "Custom Stack"
-  category: "architecture"
-  complexity: 4
+  version: "2.0.0"
   status: active
-  tags:
-    - architecture
-    - production
-    - stack
-    - infrastructure
 ---
 
-# SKILL: Architecture Generator
+# Arquitetura e stack
 
 ## Objetivo
 
-Transformar `PRD.md Approved` em `ARCHITECTURE.md` com decisoes tecnicas suficientes para implementacao consistente, evitando MVP descartavel e garantindo fundacao production-shaped.
+Definir como implementar o que já está claro no pedido, com decisões técnicas proporcionais às necessidades do projeto.
 
 ## Use this skill when
 
-- `PRD.md` esta `Approved`.
-- A equipe precisa definir stack, banco, auth, billing, deploy e observabilidade.
-- Existe risco de subestimar a base tecnica por causa de um escopo inicial pequeno.
+- Escolher ou rever tecnologia, persistência, runtime ou dependências estruturais.
+- Definir fronteiras entre módulos, contratos de integração ou mudanças de arquitetura.
+- Criar ou revisar `ARCHITECTURE.md` quando o pedido ou a convenção do projeto usar esse artefato.
 
 ## Do not use this skill when
 
-- O PRD ainda esta em disputa.
-- A tarefa e apenas discutir valor de produto ou priorizacao.
-- Ja existe arquitetura aprovada e o trabalho atual e so uma mudanca pequena em OpenSpec.
+- A dúvida em aberto é de valor, escopo ou regra de produto. Use [spec-first](../../workflows/spec-first-development.md).
+- A tarefa é uma correção local em arquitetura estabelecida ou pede somente uma [vista C4](../c4-architecture/SKILL.md).
 
 ## Output contracts
 
-Ao aplicar esta skill, entregue ou registre:
-
-- `ARCHITECTURE.md` novo ou revisado
-- Decisoes de stack e infraestrutura com justificativa suficiente
-- Baseline de producao coberto
-- Riscos tecnicos e integracoes relevantes mapeados
-- Vista visual C4 (Context, Container, Deployment) embutida no `ARCHITECTURE.md` via skill `c4-architecture`, coerente com as decisoes
+Entregue a decisão técnica, os motivos, o custo de mudança e as restrições que a implementação precisa preservar. Use o artefato existente ou solicitado quando a decisão precisar persistir.
 
 ## Procedure
 
-### 1. Ler o PRD aprovado
+### 1. Delimitar a decisão
 
-- Extraia fluxos principais, requisitos nao funcionais e regras de negocio.
-- Identifique impactos em auth, dados, billing, integracoes e operacao.
-- Nao reabra discussoes de escopo de produto sem motivo estrutural forte.
+- Leia as fontes de requisitos existentes e verifique a stack, contratos, estrutura e opções já adotadas. Se o projeto tiver um PRD aprovado, use seus requisitos como entrada.
+- Identifique o que precisa mudar e o que pode ser reaproveitado. Use [decisões técnicas](references/decisoes-tecnicas.md) para comparar stack ou fronteiras que afetem a manutenção.
 
-### 2. Definir a fundacao tecnica
+### 2. Fechar o suficiente para implementar
 
-- Escolha stack, runtime, banco e modelo de deploy.
-- Defina estrategia de auth, persistencia, migrations e env vars.
-- Defina billing real, ainda que em modo de teste no inicio.
-
-### 3. Fechar baseline de producao
-
-- Inclua logging minimo, tratamento de erros e observabilidade inicial.
-- Garanta deploy reproduzivel e operacao fora do ambiente local.
-- Planeje testes para fluxos criticos.
-
-### 4. Mapear riscos e trade-offs
-
-- Registre integracoes externas e pontos de falha.
-- Destaque riscos tecnicos de escala, consistencia, seguranca ou custo.
-- Escolha a menor arquitetura que atenda o produto sem fragilidade estrutural.
-
-### 5. Gerar a vista visual C4
-
-- Use a skill `c4-architecture` para embutir Context, Container e Deployment no `ARCHITECTURE.md`.
-- O C4 e vista derivada: cada elemento do diagrama deve rastrear para uma decisao desta arquitetura.
-- Nao edite o C4 isoladamente; ele nasce e e atualizado a partir das decisoes deste documento.
-- Deixe Component e Dynamic para o nivel da mudanca OpenSpec, nao no doc raiz.
-
-### 6. Verificar consistencia
-
-- Confirme que a arquitetura responde "como construir".
-- Confirme que prosa e diagramas C4 dizem a mesma coisa, sem contradicao.
-- Remova backlog disfarcado e detalhes de faseamento; isso pertence ao roadmap.
-- Marque como `Draft` ate aprovacao humana.
-
-## Pitfalls
-
-- Nao aceitar fake auth, fake database ou fake billing como base permanente.
-- Nao superdimensionar a arquitetura sem necessidade real.
-- Nao confundir decisao tecnica com ordem de entrega.
+- Escolha a alternativa mais simples que preserva as garantias relevantes. Descreva caminho de dados, ownership e integrações quando afetarem a decisão. Para mudanças incompatíveis, registre como migrar ou manter compatibilidade.
+- Inclua segurança, consistência, operação e verificações conforme o alcance real. Use [resiliência backend](../backend-resilience-by-design/SKILL.md) para cenários de falha parcial ou concorrência que exigirem uma decisão.
+- Atualize a fonte de arquitetura do projeto quando necessário. Use [C4](../c4-architecture/SKILL.md) quando uma vista for solicitada ou uma vista mantida pelo projeto ficar desatualizada.
 
 ## Verification
 
-- `ARCHITECTURE.md` cobre stack, infra, dados, auth, billing e operacao.
-- O baseline de producao esta explicito.
-- O documento nao virou roadmap nem PRD tecnico.
+- Cada decisão responde a uma necessidade verificável do projeto.
+- A stack proposta é compatível com as restrições conhecidas e as fronteiras têm responsáveis e contratos claros quando aplicável.
+- Artefatos solicitados ou atualizados usam a mesma decisão como fonte.

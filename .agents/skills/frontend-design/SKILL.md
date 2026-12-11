@@ -1,10 +1,10 @@
 ---
 name: frontend-design
-description: "Use quando a tarefa criar, alterar ou revisar UI visual concreta: layout, componentes, responsividade, acessibilidade, motion, tokens ou documentação de design system em `.agents/project/context-design.md`."
+description: "Use para criar ou revisar interfaces web e decidir sobre HTML, CSS, APIs ou desempenho no navegador. Aplica o design system do projeto e consulta Modern Web Guidance sob demanda."
 metadata:
   archetype: task
   model: inherit
-  version: "1.0.0"
+  version: "2.0.0"
   author: "Custom Stack"
   category: "development"
   complexity: 5
@@ -13,161 +13,60 @@ metadata:
     - frontend
     - design
     - ui
-    - ux
-    - tailwind
-    - shadcn
     - accessibility
     - responsive
 ---
 
-# Frontend Design — Generalista
-
-Skill generalista de design frontend. Define baseline de layout, motion, acessibilidade, responsividade, componentes e polish visual proporcional ao risco com Tailwind CSS v4, shadcn/ui e Next.js 16. Design system específico do projeto deve ser definido em `.agents/project/context-design.md`.
+# Frontend Design
 
 ## Objetivo
 
-Garantir que toda interface gerada siga o design system do projeto, use Tailwind CSS v4 com CSS variables, aproveite shadcn/ui como base, seja acessível (WCAG AA mínimo), responsiva (mobile-first), clara para o usuário-alvo e visualmente polida antes da entrega.
+Entregar interfaces que facilitam a ação principal, seguem a linguagem visual do produto e funcionam para os usuários e navegadores que o projeto atende.
 
 ## Use this skill when
 
-- Criando ou alterando componente, página, layout, formulário, dashboard ou landing page
-- Definindo ou documentando tokens, design system ou `DESIGN.md`
-- Revisando acessibilidade, responsividade, estados visuais, motion ou hierarquia visual
-- Ajustando Tailwind/shadcn/ui por motivo visual ou de UX
-- Validando uma UI por screenshot, contraste ou comportamento responsivo
+- Criar ou revisar telas, formulários, componentes, layout, estados ou interações.
+- Ajustar legibilidade, acessibilidade, responsividade, motion ou tokens.
+- Escolher uma abordagem de plataforma para comportamento ou desempenho no navegador, inclusive em mudanças sem impacto visual.
+- Documentar ou aplicar um design system.
 
 ## Do not use this skill when
 
-- Trabalhando exclusivamente no backend, API, banco, auth, billing ou deploy
-- A tarefa só menciona frontend como diretório, sem mudança visual ou UX
-- Implementando lógica de negócio sem impacto em layout, estados ou acessibilidade
-- Fazendo refactor mecânico, rename ou ajuste de tipos em componentes sem decisão de design
+- A mudança for mecânica ou restrita a lógica de negócio, API, renderização no servidor ou cache, sem impacto na experiência da interface.
+- A tarefa for decidir a stack de um projeto. Use [architecture-generator](../architecture-generator/SKILL.md).
 
 ## Output contracts
 
-Ao aplicar esta skill, entregue ou registre:
-
-- Componentes seguindo o design system do projeto
-- Layout responsivo (mobile-first)
-- Cores, tipografia e espaçamento seguindo tokens
-- Componentes shadcn/ui customizados quando necessário
-- Acessibilidade WCAG AA (contraste, focus states, aria labels)
-- Motion sutil com respeito a prefers-reduced-motion
-- Estados visuais completos quando aplicável: loading, empty, error, disabled, hover e focus
-- Critique/polish proporcional ao impacto visual da mudança
+- Interface coerente com os componentes e tokens do projeto, com estados e interações adequados ao fluxo.
+- Decisões de plataforma justificadas quando afetam compatibilidade, dependências ou comportamento.
+- Evidência proporcional ao impacto, incluindo validação renderizada para mudanças visuais significativas quando disponível.
 
 ## Procedure
 
-### 1. Consultar design system específico
+### 1. Entender o projeto
 
-Leia `.agents/project/context-design.md` para design system do projeto. Se não existir, use padrões generalistas abaixo.
+Para mudanças de interface, leia `.agents/project/context-design.md` e o `DESIGN.md` do projeto, se houver. Examine os componentes e estilos existentes. Identifique usuário, ação principal, densidade e hierarquia antes de compor a tela.
 
-### 2. Definir design intent
+### 2. Escolher a implementação
 
-Antes de desenhar ou alterar UI, identifique rapidamente:
+Reaproveite os componentes e tokens que atendem ao fluxo. Avalie se HTML semântico e CSS resolvem comportamentos novos com o suporte necessário antes de acrescentar JavaScript ou dependências. Para decisões de plataforma, consulte [Modern Web Guidance](references/modern-web-guidance.md) pelo problema concreto. Pule a consulta quando a mudança se limitar a aplicar uma solução já definida no projeto.
 
-- tipo de produto ou tela: operacional, editorial, SaaS, dashboard, app, landing page, jogo ou ferramenta interna
-- usuário principal e ação primária
-- informação que precisa ser escaneável primeiro
-- densidade esperada: compacta, equilibrada ou expressiva
-- prioridade local entre clareza, eficiência, estética e exploração visual
+### 3. Implementar e revisar
 
-Use esse intent para evitar aplicar o mesmo padrão visual a todo tipo de interface.
+Faça o layout responder ao conteúdo e ao espaço disponível. Use pontos de quebra onde a composição precisa mudar e teste componentes reutilizáveis também em contêineres estreitos. Cubra os estados relevantes e preserve a operação por teclado e com movimento reduzido.
 
-### 3. Usar Tailwind v4 CSS variables
-
-Nunca hardcodar cores. Use CSS variables do Tailwind v4:
-
-```css
-@theme {
-  --color-primary: #HEX;
-  --color-secondary: #HEX;
-}
-```
-
-### 4. Estender shadcn/ui
-
-Use shadcn/ui como base, customize via tokens. Nunca recriar componentes:
-
-```tsx
-<Button className="bg-primary text-primary-foreground hover:bg-primary/90">
-  CTA
-</Button>
-```
-
-### 5. Implementar responsividade mobile-first
-
-Use breakpoints: 375px → 768px → 1024px → 1440px:
-
-```tsx
-<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-```
-
-### 6. Validar acessibilidade
-
-Garanta contraste mínimo 4.5:1, focus states visíveis, aria labels:
-
-```tsx
-<button aria-label="Close dialog" className="*:focus-visible:ring-ring">
-  <X />
-</button>
-```
-
-### 7. Implementar motion sutil
-
-Transições de 150-300ms, respeitando prefers-reduced-motion:
-
-```css
-@media (prefers-reduced-motion: reduce) {
-  .animate-fade-in { animation: none; }
-}
-```
-
-### 8. Completar estados visuais
-
-Para componentes interativos, telas de dados e fluxos assíncronos, implemente os estados relevantes:
-
-- loading sem layout shift desnecessário
-- empty state com próxima ação clara
-- error state acionável, sem esconder falhas
-- disabled state distinguível e acessível
-- hover/focus/active consistentes com o design system
-
-### 9. Fazer critique/polish antes de concluir
-
-Depois de implementar, revise a tela como designer crítico:
-
-- hierarquia visual comunica a ação principal?
-- espaçamento e alinhamentos têm ritmo consistente?
-- tipografia combina com a densidade da interface?
-- há decoração competindo com conteúdo ou workflow?
-- texto cabe no container em mobile e desktop?
-- componentes parecem pertencer ao mesmo sistema?
-- a UI evita os anti-patterns em `references/visual-anti-patterns.md`?
-
-### 10. Seguir pre-delivery checklist
-
-Verifique: cores seguem paleta, tipografia definida, espaçamento escala de 4px, contraste ≥ 4.5:1, funciona em 375px/768px/1024px/1440px.
-
-Para mudança visual significativa, validar por screenshot/browser em desktop e mobile quando o ambiente permitir. Corrigir problemas visuais óbvios antes de finalizar.
+Revise a interface renderizada com conteúdo representativo em tamanhos relevantes. Consulte a referência de acessibilidade para as interações alteradas e use a crítica visual para mudanças de maior impacto.
 
 ## Verification
 
-- Design system do projeto é seguido (context-design.md consultado)
-- Cores usam CSS variables/tokens, não hardcoded
-- Componentes estendem shadcn/ui, não recriam
-- Responsividade mobile-first implementada
-- Acessibilidade WCAG AA validada (contraste, focus, aria)
-- Motion respeita prefers-reduced-motion
-- Estados visuais relevantes foram cobertos
-- Critique/polish foi aplicado proporcionalmente ao impacto visual
-- Screenshot/browser foi usado para UI significativa quando disponível
-- Checklist pre-delivery completado
+- A ação principal é clara e a interface usa as convenções de design encontradas no projeto.
+- Conteúdo e controles continuam utilizáveis no espaço disponível, inclusive com texto extenso e zoom quando aplicável.
+- Estados e interações afetados foram exercitados. Verifique teclado, foco e movimento reduzido conforme o fluxo.
+- Recursos de plataforma adotados atendem aos navegadores-alvo. Quando houver fallback, verifique o comportamento essencial nesse caminho.
+- Registre o que foi validado no navegador e o que ficou sem verificação.
 
 ## References
 
-Conteúdo referencial detalhado, padrões de design e exemplos de componentes estão disponíveis em:
-- `references/design-system.md` - Design.md, padrões generalistas, tokens, design thinking
-- `references/components.md` - Componentes shadcn/ui, layout patterns, motion & interactions
-- `references/accessibility.md` - WCAG AA, checklist, responsividade, anti-patterns
-- `references/visual-anti-patterns.md` - Anti-patterns visuais e de craft para critique/polish
+- [Modern Web Guidance](references/modern-web-guidance.md) para consulta sob demanda e critérios de compatibilidade.
+- [Acessibilidade](references/accessibility.md) para critérios e verificações manuais.
+- [Crítica visual](references/visual-anti-patterns.md) para revisar composição e acabamento.

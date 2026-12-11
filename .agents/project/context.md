@@ -33,7 +33,7 @@
 
 ## Active Skills
 
-<!-- liste as relevantes para este projeto, ex: vps-docker-deploy, better-auth-best-practices -->
+<!-- liste as relevantes para este projeto, ex: frontend-design, better-auth-best-practices -->
 
 ## Architecture Decisions
 
@@ -42,6 +42,8 @@
 ## Known Constraints
 
 > Limitações que o agente deve respeitar. Se já estão na OpenSpec, aponte para lá — não duplique.
+
+- **Suporte de navegadores**: <!-- Baseline alvo ou versões mínimas; inclua WebViews se aplicável -->
 
 ## Engineering Conventions
 

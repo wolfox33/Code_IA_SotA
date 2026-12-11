@@ -313,7 +313,11 @@ export function expandRoutingSuite(suite) {
   return cases;
 }
 
-export function validateRoutingSuite(suite, skillNames = []) {
+export function validateRoutingSuite(
+  suite,
+  skillNames = [],
+  knownSkillNames = skillNames
+) {
   const cases = expandRoutingSuite(suite);
   const suiteSkillNames = suite.skills.map((entry) => entry.skill);
   const uniqueSuiteSkillNames = new Set(suiteSkillNames);
@@ -329,7 +333,7 @@ export function validateRoutingSuite(suite, skillNames = []) {
       throw new Error("routing suite skill coverage does not match repository");
     }
 
-    const knownSkills = new Set(skillNames);
+    const knownSkills = new Set(knownSkillNames);
     for (const routingCase of cases) {
       for (const referencedSkill of [
         ...routingCase.required_skills,
@@ -358,6 +362,142 @@ export function validateRoutingSuite(suite, skillNames = []) {
     skill_count: suiteSkillNames.length,
     case_count: cases.length,
     categories
+  };
+}
+
+export function filterRoutingSuiteBySkills(suite, selectedSkills) {
+  if (suite?.schema_version !== "1.0.0" || !Array.isArray(suite.skills)) {
+    throw new Error("routing suite must use schema_version 1.0.0 and contain skills");
+  }
+
+  const requestedSkills = [...new Set(selectedSkills)];
+  const knownSkills = new Set(suite.skills.map((entry) => entry.skill));
+  const unknownSkills = requestedSkills.filter((skill) => !knownSkills.has(skill));
+
+  if (unknownSkills.length > 0) {
+    throw new Error(
+      `selected skills are not covered by the routing suite: ${unknownSkills.join(", ")}`
+    );
+  }
+
+  const selected = new Set(requestedSkills);
+  return {
+    ...suite,
+    skills: suite.skills.filter((entry) => selected.has(entry.skill))
+  };
+}
+
+export function filterBehaviorSuiteBySkills(suite, selectedSkills) {
+  if (suite?.schema_version !== "1.0.0" || !Array.isArray(suite.cases)) {
+    throw new Error("behavior suite must use schema_version 1.0.0 and contain cases");
+  }
+
+  const requestedSkills = new Set(selectedSkills);
+  return {
+    ...suite,
+    cases: suite.cases.filter(
+      (behaviorCase) =>
+        Array.isArray(behaviorCase.expected_skills) &&
+        behaviorCase.expected_skills.some((skill) => requestedSkills.has(skill))
+    )
+  };
+}
+
+export function filterObservationBySuites(observation, routingSuite, behaviorSuite) {
+  const routingCaseIds = new Set(expandRoutingSuite(routingSuite).map((routingCase) => routingCase.id));
+  const behaviorCaseIds = new Set((behaviorSuite.cases || []).map((behaviorCase) => behaviorCase.id));
+
+  return {
+    ...observation,
+    routing: observation.routing.filter((entry) => routingCaseIds.has(entry.case_id)),
+    behavior: observation.behavior.filter((entry) => behaviorCaseIds.has(entry.case_id))
+  };
+}
+
+export function findMissingRoutingSkills(skillNames, suite) {
+  const coveredSkills = new Set(
+    (suite?.skills || []).map((entry) => entry.skill)
+  );
+
+  return skillNames.filter((skill) => !coveredSkills.has(skill));
+}
+
+function parseSkillFlags(args) {
+  const skills = [];
+  let missingOnly = false;
+
+  for (let index = 0; index < args.length; index += 1) {
+    const argument = args[index];
+
+    if (argument === "--missing") {
+      missingOnly = true;
+      continue;
+    }
+
+    if (argument === "--skill") {
+      const value = args[index + 1];
+      if (!value || value.startsWith("--")) {
+        throw new Error("--skill requires a skill name");
+      }
+      skills.push(...value.split(",").filter(Boolean));
+      index += 1;
+      continue;
+    }
+
+    if (argument.startsWith("--skill=")) {
+      const value = argument.slice("--skill=".length);
+      if (!value) {
+        throw new Error("--skill requires a skill name");
+      }
+      skills.push(...value.split(",").filter(Boolean));
+      continue;
+    }
+
+    throw new Error(`unknown evaluation option: ${argument}`);
+  }
+
+  const uniqueSkills = [...new Set(skills)];
+  if (missingOnly && uniqueSkills.length > 0) {
+    throw new Error("cannot combine --missing and --skill");
+  }
+
+  return {
+    skills: uniqueSkills,
+    missingOnly
+  };
+}
+
+export function parseEvaluationSelection(args) {
+  const positionalArguments = [];
+  const optionArguments = [];
+
+  for (let index = 0; index < args.length; index += 1) {
+    const argument = args[index];
+
+    if (argument === "--skill") {
+      const value = args[index + 1];
+      if (!value || value.startsWith("--")) {
+        throw new Error("--skill requires a skill name");
+      }
+      optionArguments.push(argument, value);
+      index += 1;
+      continue;
+    }
+
+    if (argument.startsWith("--")) {
+      optionArguments.push(argument);
+    } else {
+      positionalArguments.push(argument);
+    }
+  }
+
+  if (positionalArguments.length > 1) {
+    throw new Error("evaluation accepts at most one repository root");
+  }
+
+  return {
+    repositoryRoot: positionalArguments[0] || ".",
+    ...parseSkillFlags(optionArguments)
   };
 }
 
@@ -721,8 +861,11 @@ async function main() {
   }
 
   if (command === "validate") {
+    const selection = parseEvaluationSelection(process.argv.slice(3));
     const repositoryRoot = path.resolve(
-      process.argv[3] || defaultRepositoryRoot
+      selection.repositoryRoot === "."
+        ? defaultRepositoryRoot
+        : selection.repositoryRoot
     );
     const baseline = await buildRepositoryBaseline(repositoryRoot);
     const routingSuite = await loadRoutingSuite();
@@ -730,11 +873,50 @@ async function main() {
     const skillNames = baseline.portable.catalog.skills.map(
       (skill) => skill.name
     );
+
+    if (selection.missingOnly) {
+      const missingSkills = findMissingRoutingSkills(skillNames, routingSuite);
+      console.log(
+        JSON.stringify(
+          {
+            selection: { mode: "missing" },
+            missing_skills: missingSkills,
+            missing_count: missingSkills.length
+          },
+          null,
+          2
+        )
+      );
+      if (missingSkills.length > 0) {
+        process.exitCode = 1;
+      }
+      return;
+    }
+
+    const selectedRoutingSuite =
+      selection.skills.length > 0
+        ? filterRoutingSuiteBySkills(routingSuite, selection.skills)
+        : routingSuite;
+    const selectedBehaviorSuite =
+      selection.skills.length > 0
+        ? filterBehaviorSuiteBySkills(behaviorSuite, selection.skills)
+        : behaviorSuite;
+    const selectedSkillNames =
+      selection.skills.length > 0 ? selection.skills : skillNames;
+
     console.log(
       JSON.stringify(
         {
-          routing: validateRoutingSuite(routingSuite, skillNames),
-          behavior: validateBehaviorSuite(behaviorSuite)
+          selection: {
+            mode: selection.skills.length > 0 ? "skills" : "all",
+            skills: selection.skills
+          },
+          routing: validateRoutingSuite(
+            selectedRoutingSuite,
+            selectedSkillNames,
+            skillNames
+          ),
+          behavior: validateBehaviorSuite(selectedBehaviorSuite)
         },
         null,
         2
@@ -749,13 +931,32 @@ async function main() {
       throw new Error("Usage: harness-eval score <observation.json>");
     }
 
+    const selection = parseSkillFlags(process.argv.slice(4));
+    if (selection.missingOnly) {
+      throw new Error("--missing is only available with the validate command");
+    }
+
     const observation = await readJson(path.resolve(observationPath));
+    const routingSuite = await loadRoutingSuite();
+    const behaviorSuite = await loadBehaviorSuite();
+    const selectedRoutingSuite =
+      selection.skills.length > 0
+        ? filterRoutingSuiteBySkills(routingSuite, selection.skills)
+        : routingSuite;
+    const selectedBehaviorSuite =
+      selection.skills.length > 0
+        ? filterBehaviorSuiteBySkills(behaviorSuite, selection.skills)
+        : behaviorSuite;
+    const selectedObservation =
+      selection.skills.length > 0
+        ? filterObservationBySuites(observation, selectedRoutingSuite, selectedBehaviorSuite)
+        : observation;
     console.log(
       JSON.stringify(
         scoreObservation({
-          routingSuite: await loadRoutingSuite(),
-          behaviorSuite: await loadBehaviorSuite(),
-          observation
+          routingSuite: selectedRoutingSuite,
+          behaviorSuite: selectedBehaviorSuite,
+          observation: selectedObservation
         }),
         null,
         2
@@ -766,8 +967,9 @@ async function main() {
 
   console.log("Usage:");
   console.log("  harness-eval catalog [repository-root]");
-  console.log("  harness-eval validate [repository-root]");
-  console.log("  harness-eval score <observation.json>");
+  console.log("  harness-eval validate [repository-root] [--skill <name>[,<name>]]");
+  console.log("  harness-eval validate [repository-root] --missing");
+  console.log("  harness-eval score <observation.json> [--skill <name>[,<name>]]");
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === modulePath) {

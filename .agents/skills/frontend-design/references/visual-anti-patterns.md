@@ -1,30 +1,9 @@
-# Visual Anti-patterns
+# Crítica visual
 
-Use esta referência durante critique/polish de UI. Ela complementa o `SKILL.md`; não substitui o design system do projeto.
+Revise a tela com conteúdo representativo e as tarefas recorrentes do usuário em mente.
 
-## Evitar
-
-- UI genérica aplicada a qualquer domínio sem considerar usuário, ação principal e densidade.
-- Cards dentro de cards sem necessidade estrutural clara.
-- Páginas operacionais com composição de landing page quando o usuário precisa escanear, comparar ou repetir ações.
-- Gradientes, blobs, orbs ou decoração competindo com conteúdo e comandos.
-- Paleta dominada por uma única família de cor quando o domínio pede hierarquia, contraste ou estados claros.
-- Texto hero-scale dentro de painéis, tabelas, sidebars ou cards compactos.
-- Botões de texto para ações que seriam mais claras como ícone familiar com tooltip.
-- Elementos interativos sem hover, focus, active, disabled ou loading coerente.
-- Empty/error states que não explicam o estado nem oferecem próxima ação.
-- Layouts sem dimensões estáveis para grids, toolbars, tiles, boards ou áreas de mídia.
-- Texto que quebra, estoura ou oculta conteúdo em mobile ou em containers estreitos.
-- Motion decorativa que não melhora orientação, feedback ou percepção de estado.
-- Contraste aceitável no tema principal, mas ruim em hover, disabled, dark mode ou estados selecionados.
-
-## Critique Rápido
-
-Antes de concluir uma UI significativa, pergunte:
-
-- A ação principal é óbvia em menos de cinco segundos?
-- A densidade combina com o tipo de produto?
-- O olhar percorre a tela na ordem certa?
-- A interface continua legível em 375px e 1440px?
-- Existe algum elemento visual chamando mais atenção que o workflow?
-- Os estados de loading, empty e error preservam confiança?
+- Confirme que a composição combina com o uso. Uma tela operacional facilita escanear, comparar e repetir ações. Uma página editorial pode abrir espaço para imagens ou títulos maiores.
+- Elimine agrupamentos e decoração que competem com a hierarquia. Cada card, borda, camada ou destaque precisa ajudar a entender o conteúdo ou a próxima ação.
+- Confira alinhamento, ritmo e densidade com listas longas, rótulos extensos e dados incompletos. Revise o espaço real em que cada componente aparece.
+- Verifique se loading, vazio e erro explicam o estado e permitem retomar o fluxo quando houver uma próxima ação.
+- Use motion quando ajudar a perceber mudança de estado, feedback ou orientação.

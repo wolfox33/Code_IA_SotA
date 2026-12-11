@@ -8,6 +8,11 @@ import {
   loadBehaviorSuite,
   loadCommittedBaseline,
   loadRoutingSuite,
+  filterBehaviorSuiteBySkills,
+  filterObservationBySuites,
+  filterRoutingSuiteBySkills,
+  findMissingRoutingSkills,
+  parseEvaluationSelection,
   scoreObservation,
   validateBehaviorSuite,
   validateRoutingSuite
@@ -23,15 +28,15 @@ test("routing suite covers all repository skills in all six categories", async (
   const skillNames = baseline.portable.catalog.skills.map((skill) => skill.name);
   const validation = validateRoutingSuite(suite, skillNames);
 
-  assert.equal(validation.skill_count, 27);
-  assert.equal(validation.case_count, 162);
+  assert.equal(validation.skill_count, skillNames.length);
+  assert.equal(validation.case_count, skillNames.length * 6);
   assert.deepEqual(validation.categories, {
-    ambiguous: 27,
-    clear_positive: 27,
-    competitor: 27,
-    indirect_positive: 27,
-    negative: 27,
-    none: 27
+    ambiguous: skillNames.length,
+    clear_positive: skillNames.length,
+    competitor: skillNames.length,
+    indirect_positive: skillNames.length,
+    negative: skillNames.length,
+    none: skillNames.length
   });
 });
 
@@ -41,6 +46,109 @@ test("behavior suite has unique, valid cases", async () => {
 
   assert.ok(validation.case_count >= 10);
   assert.equal(validation.case_count, validation.unique_case_count);
+});
+
+test("routing suite can be filtered to selected skills", () => {
+  const suite = {
+    schema_version: "1.0.0",
+    skills: [
+      { skill: "first", cases: {} },
+      { skill: "second", cases: {} }
+    ]
+  };
+
+  assert.deepEqual(filterRoutingSuiteBySkills(suite, ["second"]), {
+    schema_version: "1.0.0",
+    skills: [{ skill: "second", cases: {} }]
+  });
+});
+
+test("behavior suite can be filtered to cases owned by selected skills", () => {
+  const suite = {
+    schema_version: "1.0.0",
+    cases: [
+      { id: "first-case", prompt: "First.", expected_skills: ["first"] },
+      { id: "shared-case", prompt: "Shared.", expected_skills: ["first", "second"] },
+      { id: "second-case", prompt: "Second.", expected_skills: ["second"] }
+    ]
+  };
+
+  assert.deepEqual(filterBehaviorSuiteBySkills(suite, ["second"]), {
+    schema_version: "1.0.0",
+    cases: [
+      { id: "shared-case", prompt: "Shared.", expected_skills: ["first", "second"] },
+      { id: "second-case", prompt: "Second.", expected_skills: ["second"] }
+    ]
+  });
+});
+
+test("observation can be filtered to the selected routing and behavior cases", () => {
+  const observation = {
+    routing: [
+      { case_id: "first.clear_positive" },
+      { case_id: "second.clear_positive" }
+    ],
+    behavior: [
+      { case_id: "first-case" },
+      { case_id: "second-case" }
+    ]
+  };
+  const routingSuite = {
+    schema_version: "1.0.0",
+    skills: [
+      {
+        skill: "first",
+        cases: {
+          clear_positive: "Clear.",
+          indirect_positive: "Indirect.",
+          negative: "Negative.",
+          ambiguous: "Ambiguous.",
+          competitor: { prompt: "Competitor.", skill: "second" },
+          none: "None."
+        }
+      }
+    ]
+  };
+  const behaviorSuite = {
+    schema_version: "1.0.0",
+    cases: [{ id: "first-case", prompt: "First." }]
+  };
+
+  assert.deepEqual(
+    filterObservationBySuites(observation, routingSuite, behaviorSuite),
+    {
+      routing: [{ case_id: "first.clear_positive" }],
+      behavior: [{ case_id: "first-case" }]
+    }
+  );
+});
+
+test("missing routing skills are identified without running the full suite", () => {
+  const suite = {
+    schema_version: "1.0.0",
+    skills: [{ skill: "covered", cases: {} }]
+  };
+
+  assert.deepEqual(findMissingRoutingSkills(["covered", "missing"], suite), [
+    "missing"
+  ]);
+});
+
+test("evaluation selection supports one skill or missing mode, but not both", () => {
+  assert.deepEqual(parseEvaluationSelection(["..", "--skill", "architecture-generator"]), {
+    repositoryRoot: "..",
+    skills: ["architecture-generator"],
+    missingOnly: false
+  });
+  assert.deepEqual(parseEvaluationSelection(["..", "--missing"]), {
+    repositoryRoot: "..",
+    skills: [],
+    missingOnly: true
+  });
+  assert.throws(
+    () => parseEvaluationSelection(["..", "--missing", "--skill", "other"]),
+    /cannot combine --missing and --skill/
+  );
 });
 
 test("repository baseline matches the committed portable snapshot", async () => {

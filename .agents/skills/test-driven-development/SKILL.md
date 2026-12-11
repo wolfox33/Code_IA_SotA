@@ -1,104 +1,52 @@
 ---
 name: test-driven-development
-description: "Use para implementar uma correcao reproduzivel, regra de negocio ou logica nova com disciplina RED-GREEN-REFACTOR, escrevendo o teste minimo antes da mudanca. Nao use para diagnostico isolado sem implementacao e nao substitui skills tecnicas de dominio."
+description: "Use um teste comportamental para guiar correções reproduzíveis e regras novas. Reaproveite a cobertura existente, demonstre falha e correção com Red–Green–Refactor e cubra a lacuna relevante."
 metadata:
   archetype: task
-  model: inherit
-  version: "1.0.0"
-  author: "Custom Stack"
-  category: "testing"
-  complexity: 5
+  version: "2.0.0"
   status: active
-  tags:
-    - testing
-    - tdd
-    - bugfix
-    - regression
-    - quality
 ---
 
-# SKILL: Test-Driven Development
+# Test-Driven Development
 
 ## Objetivo
 
-Garantir que mudancas de comportamento sejam guiadas por teste que falha primeiro, implementacao minima e refatoracao com a suite verde. Esta skill define disciplina de execucao; skills como `chat-application-engineering` continuam sendo a referencia tecnica para frameworks, mocks e tipos de teste.
+Demonstrar que o comportamento solicitado muda com a implementação e proteger o contrato contra regressões.
 
 ## Use this skill when
 
-- Corrigir bug reproduzivel.
-- Implementar regra de negocio nova.
-- Alterar comportamento de API, service, dominio, parser, validacao ou fluxo critico.
-- Prevenir regressao em codigo que ja falhou antes.
-- Trabalhar em logica com edge cases relevantes.
+- Implementar uma correção reproduzível ou uma regra nova com resultado observável.
+- Alterar um contrato cuja falha possa ser demonstrada por teste focado.
 
 ## Do not use this skill when
 
-- A mudanca for apenas documentacao.
-- A tarefa for configuracao simples sem comportamento testavel.
-- O trabalho for spike/prototipo descartavel.
-- A alteracao for refactor mecanico sem mudanca de comportamento.
-- O ajuste visual for trivial e melhor validado por screenshot/manual QA.
+- O pedido é só de diagnóstico. Use [systematic-debugging](../systematic-debugging/SKILL.md).
+- A alteração é mecânica, documental ou sem mudança de comportamento. Verifique a alteração pelo meio adequado.
 
 ## Output contracts
 
-Ao aplicar esta skill, entregue ou registre:
-
-- Teste que falhou antes do fix ou excecao explicita
-- Implementacao minima que fez o teste passar
-- Testes relacionados executados
-- Skill tecnica de teste adequada usada quando o framework exigiu detalhe especifico
+Entregue a mudança com evidência do comportamento antes e depois. Se um teste automatizado não puder reproduzir o caso, indique a limitação e a evidência alternativa obtida.
 
 ## Procedure
 
-### 1. Reproduza ou especifique o comportamento
+### 1. Encontrar a lacuna
 
-- Para bugfix, reproduza a falha antes de escrever o fix.
-- Para feature, defina o criterio observavel que comprova o comportamento.
-- Escolha o menor nivel de teste que captura o risco: unitario, integracao ou E2E.
-- Documente o comportamento esperado com exemplos concretos
-- Identifique edge cases relevantes que devem ser cobertos
+- Defina o comportamento observável e procure cobertura equivalente. Reuse um teste que já reproduza a falha ou estenda um caso próximo. Crie um teste para uma lacuna de cobertura identificada.
+- Escolha o menor alcance que preserve o risco. Uma função pura pode caber num teste unitário. Persistência, concorrência e contratos entre camadas podem exigir integração. Use ponta a ponta quando o fluxo completo fizer parte da garantia.
 
-### 2. RED
+### 2. Red e Green
 
-- Escreva um teste que falhe pelo motivo esperado.
-- Rode o teste focado.
-- Verifique que a falha prova o comportamento ausente, nao erro de setup.
-- Confirme que o teste falha com a mensagem de erro correta
-- Se o teste não falhar, revise se o comportamento já existe ou se o teste está incorreto
+- Use o RED já observado quando o diagnóstico executou o mesmo teste nas condições relevantes. Caso contrário, rode o teste focado antes da alteração e confirme que ele falha pelo comportamento esperado. Controle relógio, rede ou ordem de execução quando afetarem o resultado.
+- Faça a menor mudança correta e rode o mesmo caso. Afirme o resultado ou efeito observável. Texto literal, ordem ou interação interna entram na asserção quando forem parte do contrato.
+- Se o caso já passar, verifique se a cobertura é adequada ou se as condições da falha estão ausentes. Preserve expectativas válidas e atualize-as apenas quando o contrato mudar.
 
-### 3. GREEN
+### 3. Refatorar quando houver ganho
 
-- Implemente a menor mudanca correta.
-- Nao refatore codigo adjacente enquanto o teste esta vermelho.
-- Rode o teste focado ate passar.
-- Se o teste continuar falhando, investigue a causa raiz antes de prosseguir
-- Confirme que a implementacao é mínima e não inclui funcionalidades extras
-
-### 4. REFACTOR
-
-- Refatore apenas se reduzir complexidade real ou duplicacao criada pela mudanca.
-- Rode novamente o teste focado e, quando aplicavel, a suite relacionada.
-- Mantenha a suite verde durante o refactoring
-- Se o refactoring quebrar o teste, reverta e refatore em passos menores
-- Valide que o refactoring não alterou o comportamento implementado
-
-### 5. Handoff
-
-- Reporte o teste criado/alterado.
-- Reporte comandos executados
-- Se TDD não foi aplicável, explique a exceção objetiva
-- Liste testes relacionados que foram executados
-- Indique se há regressões conhecidas ou riscos residuais
+- Refatore quando isso simplificar a implementação ou os testes. Repita o caso afetado e encaminhe os checks adicionais proporcionais ao impacto para [verificação final](../verification-before-completion/SKILL.md).
 
 ## Verification
 
-- Existe um teste que falhou antes do fix ou uma exceção explícita
-- A implementação mínima fez o teste passar
-- Testes relacionados foram executados
-- A skill técnica de teste adequada foi usada quando o framework exigiu detalhe específico
+- O teste cobre uma lacuna relevante ou reaproveita a cobertura existente.
+- O resultado antes e depois foi observado, ou a limitação e a evidência mais próxima ficaram registradas.
 
-
-## References
-
-Conteúdo referencial detalhado e pitfalls estão disponíveis em:
-- `references/pitfalls.md` - Pitfalls
+[Red–Green–Refactor](https://martinfowler.com/bliki/TestDrivenDevelopment.html)

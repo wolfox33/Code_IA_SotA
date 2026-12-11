@@ -1,14 +1,6 @@
 name: Publish CLI Package
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "code-ia-sota-cli/package.json"
-      - "code-ia-sota-cli/package-lock.json"
-      - "code-ia-sota-cli/bin/**"
-      - "code-ia-sota-cli/README.md"
   workflow_dispatch:
 
 jobs:

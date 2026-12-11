@@ -42,89 +42,32 @@ Harness reutilizavel para tornar repositorios agent-ready com baixo custo de con
 - `.agents/workflows/`: processos sequenciais reutilizaveis.
 - `.agents/subagents/`: perfis excepcionais para revisao independente, risco operacional, paralelismo util ou handoff claro.
 
-## Modelo De Uso
+## Uso do harness
 
-1. Leia `AGENTS.md`.
-2. Consulte `.agents/project/context.md` antes de assumir stack, comandos ou convenções.
-3. Se `context.md` estiver vazio, trate como contexto ausente e derive fatos do repo.
-4. Carregue skills/workflows apenas quando o gatilho for claro.
-5. Carregue `references/` somente quando o detalhe for necessario.
-6. Atualize `context.md` apenas com fatos estruturais verificados ou decisoes aprovadas.
-7. Atualize `MEMORY.md` apenas com fatos duraveis que ajudam futuras sessoes do projeto.
+Comece pelo [AGENTS.md](AGENTS.md). As descrições das skills orientam a seleção e os recursos internos são lidos quando a tarefa precisa deles. O [contexto do projeto](.agents/project/context.md), o [contexto de design](.agents/project/context-design.md) e a [memória](.agents/project/MEMORY.md) guardam informações que o projeto consumidor confirma.
 
-## Skills
+## Autoria e manutenção
 
-Uma skill deve ser procedimento operacional reutilizavel, nao tutorial longo nem prompt generico.
+- [Skill Creator](.agents/skills/skill-creator/SKILL.md) orienta a criação e a atualização de skills.
+- [Harness Repair](.agents/skills/harness-repair/SKILL.md) cobre revisão individual de skills e problemas entre camadas do harness.
+- [Manutenção do harness](.agents/workflows/harness-maintenance.md) define o fluxo de edição e os checks na fonte do scaffold.
+- [Avaliação de skills](.agents/skills/skill-creator/references/evaluation.md) registra como medir descoberta, acionamento e resultado.
 
-Uma boa skill contem:
+Para conferir uma mudança neste repositório, rode os checks localmente a partir da raiz:
 
-- frontmatter parse-safe com `name` e `description`;
-- objetivo claro;
-- `Use this skill when`;
-- `Do not use this skill when`;
-- output contracts;
-- procedure acionavel;
-- verification;
-- references opcionais para material denso.
+```sh
+cd code-ia-sota-cli
+npm ci
+npm run validate:harness
+npm test
+npm run eval:validate
+```
 
-Use `skill-creator` para criar ou modificar skills e `skill-reviewer` para diagnosticar readiness, escopo ou overlap de uma ou mais skills.
+## Workflows e revisão independente
 
-## Workflows
+Use [spec-first](.agents/workflows/spec-first-development.md) para planejar produtos locais ou fechar escopo e contratos. O workflow reaproveita a documentação existente e usa OpenSpec quando o projeto o adota. Para decisões de stack e módulos, use [Arquitetura e stack](.agents/skills/architecture-generator/SKILL.md).
 
-Workflows coordenam sequencias de trabalho. Eles nao substituem skills nem definem politica global.
-
-Use workflows quando houver:
-
-- fases claras;
-- gates de aprovacao;
-- clarificacao de escopo;
-- artefatos encadeados;
-- manutencao do harness.
-
-Principais workflows:
-
-- `spec-first-development.md`: transforma demanda vaga em escopo, criterios e contratos.
-- `product-development.md`: conduz Discovery, PRD, Architecture, Roadmap e OpenSpec.
-- `harness-maintenance.md`: coordena manutencao segura do harness.
-
-## Subagents
-
-Subagents nao fazem parte do caminho padrao. Use apenas quando houver ganho real de delegacao.
-
-No harness atual, eles ficam reservados para:
-
-- `reviewer`: revisao independente, seguranca, performance ou debugging complexo.
-- `devops`: infra, CI/CD, deploy, rollback ou diagnostico operacional.
-
-## Manutencao Evolutiva Sob Demanda
-
-O harness evolui quando o usuario pede manutencao, ou quando uma tarefa revela problema estrutural relevante.
-
-Fluxo recomendado:
-
-1. Definir escopo da manutencao.
-2. Diagnosticar antes de editar.
-3. Separar achados locais de problemas estruturais.
-4. Planejar mudancas pequenas e rastreaveis.
-5. Executar apenas mudancas aprovadas.
-6. Validar diff, referencias e riscos residuais.
-
-Rotas:
-
-- `skill-creator`: criar/modificar skills.
-- `skill-reviewer`: revisar skills isoladas ou comparar overlap.
-- `harness-repair`: diagnosticar drift estrutural, bloat, boundaries e governanca.
-- `harness-maintenance.md`: orquestrar manutencao multi-artefato.
-
-## Politica De Contexto
-
-`context.md` e `MEMORY.md` sao templates no harness base.
-
-Em um projeto real:
-
-- `context.md` cresce com fatos estaveis verificados no repo ou decisoes aprovadas.
-- `MEMORY.md` cresce com descobertas, decisoes e workarounds duraveis.
-- Nenhum dos dois deve duplicar OpenSpec, PRD, roadmap ou documentacao longa.
+Os papéis de [reviewer](.agents/subagents/reviewer.md) e [devops](.agents/subagents/devops.md) oferecem orientação para trabalho delegado com escopo definido.
 
 ## Fora Do Escopo
 

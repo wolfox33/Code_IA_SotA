@@ -26,14 +26,9 @@ Materializar e validar o ambiente de execução do projeto — do setup local ao
 - **Infraestrutura como código:** Mudanças de infra devem ser versionadas — não aplicar configuração manual sem registrar.
 - **Respeitar constraints do projeto:** Ler `.agents/project/context.md` antes de propor qualquer solução de infra.
 
-## Required Skills
-Consulte as skills relevantes antes de atuar:
-- `vps-docker-deploy` — para deploy em VPS com Docker Compose e Nginx.
-- `deployment-best-practices` — checklist e padrões de deploy seguro.
-
 ## Output Expected
 - Ambiente configurado e reprodutível (Dockerfile, Compose, scripts).
-- Pipeline CI/CD funcional e documentado.
+- Pipeline de entrega documentado quando fizer parte do pedido.
 - Checklist de validação pós-deploy executado.
 - Registro de decisões de infra em `.agents/project/context.md` (seção Architecture Decisions).
 - Plano de rollback documentado para deploys de alto risco.

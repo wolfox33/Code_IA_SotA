@@ -354,13 +354,14 @@ import { ChatInterface } from '@/features/chat/components/ChatInterface'
 export default async function ChatDetailPage({
   params,
 }: {
-  params: { id: string }
+  params: Promise<{ id: string }>
 }) {
   const session = await auth.api.getSession({ headers: await headers() })
   if (!session) redirect('/login')
 
   // ✅ Verificar ownership no server component
-  const conversation = await loadConversation(params.id, session.user.id)
+  const { id } = await params
+  const conversation = await loadConversation(id, session.user.id)
   if (!conversation) notFound()
 
   return (

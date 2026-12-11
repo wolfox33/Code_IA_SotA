@@ -61,6 +61,25 @@ You can also run:
 code-ia-sota validate [path]
 ```
 
+The evaluation suite can be scoped to one or more skills instead of validating
+the whole catalog every time:
+
+```sh
+# Validate one skill
+npm run eval:validate -- --skill quant
+
+# Validate multiple skills
+npm run eval:validate -- --skill data-science,quant
+
+# Show repository skills that have no routing cases yet
+npm run eval:validate -- --missing
+
+# Score only routing and behavior cases associated with selected skills
+npm run eval:score -- observation.json --skill quant
+```
+
+Without `--skill` or `--missing`, the existing full-suite behavior is preserved.
+
 ## Local development
 
 ```sh
@@ -78,7 +97,7 @@ npx ./code-ia-sota-0.1.1.tgz
 
 ## GitHub Actions publish
 
-The repository workflow `.github/workflows/publish-cli.yml` publishes the package from `code-ia-sota-cli/` on pushes to `main` that change the CLI files, or by manual dispatch.
+Run `.github/workflows/publish-cli.yml` manually in GitHub Actions when you want to publish the package from `code-ia-sota-cli/`.
 
 Required secret:
 

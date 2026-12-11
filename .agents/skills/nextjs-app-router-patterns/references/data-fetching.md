@@ -1,76 +1,8 @@
-# Next.js App Router — Data Fetching
+# Leitura de dados e streaming
 
-Conteúdo referencial de patterns de data fetching para nextjs-app-router-patterns.
+- Leia dados no servidor a partir da camada de acesso ou da origem já usada pelo projeto. Um Server Component pode chamar essa camada diretamente, sem passar pelo Route Handler da própria aplicação.
+- Inicie leituras independentes em paralelo quando precisarem estar juntas no resultado. Use leituras sequenciais quando uma consulta depender do resultado anterior.
+- Posicione `Suspense` perto do trecho que espera dados se o resto da tela puder ser útil antes de ele terminar. Use `loading.tsx` quando o fallback fizer sentido para o segmento. Reserve espaço coerente com o conteúdo final.
+- Decida frescor, escopo e invalidação em [cache e invalidação](caching.md).
 
-## 📡 Data Fetching
-
-### Pattern 1: Direct Async
-
-**Simplest**: Fetch directly in Server Component.
-
-```typescript
-async function PostsPage() {
-  const posts = await db.select().from(posts)
-
-  return (
-    <div>
-      {posts.map((post) => (
-        <PostCard key={post.id} post={post} />
-      ))}
-    </div>
-  )
-}
-```
-
-### Pattern 2: Parallel Fetching
-
-**Faster**: Fetch múltiplas requests em paralelo.
-
-```typescript
-async function DashboardPage() {
-  // Start both requests in parallel
-  const userPromise = getUser()
-  const postsPromise = getPosts()
-
-  // Wait for both
-  const [user, posts] = await Promise.all([userPromise, postsPromise])
-
-  return (
-    <div>
-      <UserProfile user={user} />
-      <PostsList posts={posts} />
-    </div>
-  )
-}
-```
-
-### Pattern 3: Streaming with Suspense
-
-**Best UX**: Stream parts progressively.
-
-```typescript
-// app/dashboard/page.tsx
-import { Suspense } from 'react'
-
-export default function DashboardPage() {
-  return (
-    <div>
-      <UserInfo /> {/* Fast - shows immediately */}
-
-      <Suspense fallback={<SkeletonPosts />}>
-        <Posts /> {/* Slow - streams when ready */}
-      </Suspense>
-
-      <Suspense fallback={<SkeletonComments />}>
-        <Comments /> {/* Slower - streams after */}
-      </Suspense>
-    </div>
-  )
-}
-
-// Each component fetches independently
-async function Posts() {
-  const posts = await getPosts() // Slow query
-  return <PostsList posts={posts} />
-}
-```
+[Leitura de dados](https://nextjs.org/docs/app/getting-started/fetching-data) · [Convenção de loading.tsx](https://nextjs.org/docs/app/api-reference/file-conventions/loading)

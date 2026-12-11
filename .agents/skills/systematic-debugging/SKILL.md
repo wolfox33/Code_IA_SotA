@@ -1,92 +1,52 @@
 ---
 name: systematic-debugging
-description: "Use para diagnosticar bugs, regressao, testes falhando ou comportamento inesperado: reproduza o problema, rastreie a causa raiz e valide uma hipotese antes de propor a correcao. Nao use apenas para implementar uma regra nova quando nao ha falha ou regressao a investigar."
+description: "Investigue bugs, regressões, testes falhando e comportamento inesperado. Reproduza ou isole a falha, discrimine causas com evidência e confirme a correção quando solicitada."
 metadata:
   archetype: task
-  model: inherit
-  version: "1.0.0"
-  author: "Custom Stack"
-  category: "testing"
-  complexity: 5
+  version: "2.0.0"
   status: active
-  tags:
-    - debugging
-    - root-cause
-    - regression
-    - tests
 ---
 
-# SKILL: Systematic Debugging
+# Systematic Debugging
 
 ## Objetivo
 
-Evitar correcoes por chute. Antes de alterar codigo, reproduza o problema, entenda o caminho de execucao e valide uma hipotese de causa raiz.
+Descobrir onde o comportamento diverge e obter evidência suficiente para escolher a próxima ação.
 
 ## Use this skill when
 
-- Um teste falhar.
-- Um bug for reportado.
-- Houver regressao apos mudanca recente.
-- O comportamento observado divergir da spec.
-- A causa nao for imediatamente comprovada pelo erro.
+- Um fluxo, teste ou serviço se comporta de modo inesperado e a causa precisa ser investigada.
+- Uma falha é intermitente ou difícil de reproduzir e precisa ser isolada.
 
 ## Do not use this skill when
 
-- A falha for erro obvio de sintaxe apontado por build/linter.
-- A tarefa for mudanca planejada, nao debugging.
-- A correcao for mecanica e a causa ja estiver demonstrada.
+- A tarefa é implementar comportamento novo com resultado claro. Para uma mudança guiada por teste, use [TDD](../test-driven-development/SKILL.md).
+- A causa já foi demonstrada e a correção é mecânica. Use a evidência existente e aplique a correção somente quando estiver no escopo.
 
 ## Output contracts
 
-Ao aplicar esta skill, entregue ou registre:
-
-- Problema reproduzido ou impossibilidade documentada
-- Causa raiz declarada
-- Hipotese validada antes do fix
-- Correcao implementada e teste/comando demonstrando que o bug nao ocorre mais
+Registre comportamento esperado e observado, evidência da causa ou hipótese ainda aberta e resultado da correção quando ela fizer parte do pedido.
 
 ## Procedure
 
-### 1. Capture o sintoma
+### 1. Obter um sinal confiável
 
-- Leia erro, stack trace, logs e contexto completo.
-- Reproduza com o menor comando ou caso possivel.
-- Registre o resultado esperado versus observado.
+- Comece pela falha disponível: teste, entrada real, stack trace, logs ou trace. Reproduza pelo menor caminho que preserve as condições relevantes. Aproveite um reproducer confiável que já exista.
+- Para falhas intermitentes ou restritas a outro ambiente, reduza a incerteza com evidências disponíveis. Compare uma execução boa com uma ruim e separe falhas do ambiente de falhas do produto.
 
-### 2. Localize o limite da falha
+### 2. Localizar a divergência
 
-- Identifique ultima mudanca relevante quando houver historico.
-- Rastreie fluxo de dados ate o ponto onde o valor ou estado fica incorreto.
-- Compare com caminho semelhante que funciona.
+- Siga os dados ou o estado até o primeiro ponto incorreto. Escolha a hipótese que explica o sinal e faça a checagem mais barata que possa derrubá-la. Reuse observações que já discriminam a causa.
+- Se precisar instrumentar, registre somente o necessário e remova a instrumentação temporária. Em incidente, uma mitigação reversível e autorizada pode vir antes da investigação completa. Registre seu efeito como mitigação.
 
-### 3. Forme uma hipotese unica
+### 3. Fechar conforme o pedido
 
-- Declare a causa suspeita em uma frase.
-- Defina uma observacao que provaria ou derrubaria a hipotese.
-- Nao implemente fix enquanto a hipotese nao estiver testada.
-
-### 4. Teste a hipotese
-
-- Use teste focado, log temporario, inspeção ou comando minimo.
-- Se a hipotese falhar, descarte e volte ao rastreamento.
-- Se confirmar, remova instrumentacao temporaria antes de finalizar.
-
-### 5. Corrija e previna regressao
-
-- Corrija a causa raiz, nao apenas o sintoma.
-- Adicione ou ajuste teste quando o risco justificar.
-- Rode validacao focada e relacionada.
-
-## Pitfalls
-
-- Nao mudar varias coisas ao mesmo tempo.
-- Nao mascarar erro com fallback silencioso.
-- Nao ignorar stack trace ou mensagem original.
-- Nao assumir que bug esta no arquivo mais recente sem rastrear fluxo.
+- Em diagnóstico, entregue causa sustentada ou hipótese, evidências e a próxima checagem que distingue as possibilidades.
+- Se a correção estiver no escopo, compartilhe a reprodução e a falha observada com [TDD](../test-driven-development/SKILL.md) quando o caso puder guiar a mudança. Use o resultado desse mesmo teste para confirmar a correção. Nos demais casos, corrija a causa e repita a checagem que sustentou o diagnóstico.
 
 ## Verification
 
-- Problema foi reproduzido ou a impossibilidade foi documentada.
-- Causa raiz foi declarada.
-- Hipotese foi validada antes do fix.
-- Teste/comando demonstra que o bug nao ocorre mais.
+- A causa foi ligada à divergência por evidência. Quando a reprodução estiver bloqueada, a limitação e a incerteza estão explícitas.
+- Uma correção implementada foi verificada pela falha original ou pelo sinal mais próximo disponível.
+
+[Metodologia de diagnóstico do Google SRE](https://sre.google/sre-book/effective-troubleshooting/)

@@ -1,8 +1,7 @@
 # Project Design Context
 
 > **Campos não preenchidos = sem design system específico.**
-> Use apenas patterns generalistas da skill frontend-design.
-> Regras globais de design vivem em `.agents/skills/frontend-design/SKILL.md`. Este arquivo contém apenas o que é específico deste projeto.
+> Registre as convenções específicas de UI do projeto. Quando os campos estiverem vazios, procure componentes e estilos existentes antes de aplicar a [skill frontend-design](../skills/frontend-design/SKILL.md).
 
 ## Design System
 

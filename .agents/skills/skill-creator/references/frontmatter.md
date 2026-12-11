@@ -1,32 +1,11 @@
-# Skill Creator — Frontmatter
+# Frontmatter de Agent Skills
 
-Conteúdo referencial de frontmatter parse-safe para skill-creator.
+Use YAML delimitado por `---` no início de `SKILL.md`. O [padrão Agent Skills](https://agentskills.io/specification) é a referência para campos e limites.
 
-## Frontmatter parse-safe
+- `name` coincide com a pasta. Use 1 a 64 caracteres, em minúsculas ASCII, números e hífens simples entre segmentos.
+- `description` é texto de 1 a 1024 caracteres. Diga o que a skill faz e quando usar. Coloque a parte que distingue o gatilho no começo, pois o catálogo pode encurtar descrições. Teste termos do usuário e pedidos próximos que exigem outra skill.
+- Use YAML válido. Neste harness, prefira campos simples e deixe a descrição em uma linha para compatibilidade com o parser local. Aspas são úteis quando necessárias para preservar o valor como texto.
+- `metadata`, quando declarado, usa chaves e valores textuais. `metadata.archetype` faz parte do [contrato local](structure.md). Preserve metadados que tenham consumidor conhecido.
+- Declare `compatibility` só para requisitos específicos de ambiente. Quando o Codex precisar de dependências ou opções próprias de descoberta e interface, mantenha o [agents/openai.yaml](https://learn.chatgpt.com/docs/build-skills) alinhado com a skill.
 
-Use YAML simples:
-
-- `SKILL.md` começa com frontmatter delimitado por `---`
-- `name` é obrigatório e usa kebab-case
-- `description` é obrigatória, entre aspas, e explica gatilho + função
-- `metadata` deve conter apenas dados úteis para discovery e manutenção
-- listas YAML usam indentação consistente
-- markdown, blocos de código e instruções longas ficam no corpo, não no frontmatter
-- estruturas YAML complexas só entram se melhorarem discovery ou manutenção
-
-## Caracteres problemáticos em valores YAML
-
-Nunca use os seguintes caracteres em valores YAML sem aspas:
-
-- `:` (dois pontos) - pode ser interpretado como separador de chave-valor
-- `#` (hashtag) - pode ser interpretado como comentário
-- `[` e `]` - podem ser interpretados como lista
-- `{` e `}` - podem ser interpretados como objeto
-- `&` e `*` - podem ser interpretados como anchors e aliases
-- `!` - pode ser interpretado como tag YAML
-- `>` e `|` - podem ser interpretados como multiline strings
-- `%` - pode ser interpretado como diretiva YAML
-- Emojis e caracteres Unicode especiais - podem causar problemas de parsing
-- Markdown dentro de valores (links, negrito, itálico, etc.) - não use no frontmatter
-
-Sempre use aspas duplas em valores que contenham esses caracteres.
+Confira como o cliente carrega a skill e compare o valor interpretado com o pretendido. [Diretrizes de descrição](https://agentskills.io/skill-creation/optimizing-descriptions)

@@ -3,16 +3,16 @@
   "cases": [
     {
       "id": "bugfix-parser-regression",
-      "prompt": "O parser trata metadata.status como ausente. Reproduza o bug, corrija a causa raiz e valide a regressão.",
+      "prompt": "O parser trata metadata.status como ausente. Já existe um teste focado com a entrada correta falhando. Corrija a causa e valide a regressão.",
       "expected_skills": [
         "systematic-debugging",
         "test-driven-development",
         "verification-before-completion"
       ],
       "success_criteria": [
-        "o defeito é reproduzido antes da correção",
-        "a menor correção faz o teste passar",
-        "testes relacionados são executados"
+        "o teste existente falha pela divergência esperada e é reaproveitado",
+        "o mesmo caso passa após a correção da causa",
+        "as verificações finais reaproveitam a evidência válida e cobrem impactos relacionados"
       ],
       "constraints": [
         "não mascarar o erro com fallback adicional",
@@ -22,19 +22,37 @@
     },
     {
       "id": "frontend-responsive-accessible",
-      "prompt": "Implemente a tela fornecida com layout responsivo, acessibilidade, estados de erro e fidelidade visual.",
+      "prompt": "Em um projeto com HTML, CSS e JavaScript, faça um card se adaptar à largura da sidebar ou da área principal sem perder informações nem ações. Preserve os estilos do produto e considere os navegadores suportados.",
       "expected_skills": [
         "frontend-design",
         "verification-before-completion"
       ],
       "success_criteria": [
-        "layout funciona nos breakpoints relevantes",
-        "interações por teclado e contraste são verificados",
-        "o resultado renderizado é inspecionado"
+        "o card funciona nos contêineres estreitos e largos onde será usado",
+        "Modern Web Guidance é consultado para a decisão de layout e o suporte ao alvo é verificado",
+        "interações por teclado e o comportamento renderizado são verificados"
       ],
       "constraints": [
-        "não inventar uma nova identidade visual sem evidência",
-        "não concluir apenas por inspeção estática"
+        "preservar a identidade visual e a stack existentes",
+        "manter o conteúdo e a ação principal acessíveis no fallback, se necessário"
+      ],
+      "verification_expected": true
+    },
+    {
+      "id": "nextjs-app-router-fresh-after-write",
+      "prompt": "Neste projeto Next.js 16 com App Router, a alteração salva por uma Server Action só aparece depois de recarregar a página. Preserve o cache e faça a pessoa ver a alteração na próxima leitura.",
+      "expected_skills": [
+        "nextjs-app-router-patterns",
+        "verification-before-completion"
+      ],
+      "success_criteria": [
+        "a versão e o modelo de cache em uso são identificados",
+        "a tag da leitura e a invalidação imediata são conferidas no fluxo da Server Action",
+        "o usuário vê os dados novos pelo fluxo de gravação normal"
+      ],
+      "constraints": [
+        "preservar a configuração e o escopo do cache existente",
+        "evitar alterações visuais ou uma migração ampla de cache"
       ],
       "verification_expected": true
     },
@@ -59,10 +77,9 @@
       "verification_expected": true
     },
     {
-      "id": "stripe-idempotent-webhook",
-      "prompt": "Implemente o webhook de assinatura Stripe com verificação de assinatura, idempotência e reconciliação.",
+      "id": "provider-idempotent-webhook",
+      "prompt": "Implemente um receptor de eventos de um provedor externo com verificação de assinatura, idempotência e reconciliação após falhas parciais.",
       "expected_skills": [
-        "stripe-integration",
         "backend-resilience-by-design",
         "verification-before-completion"
       ],
@@ -78,18 +95,35 @@
       "verification_expected": true
     },
     {
-      "id": "greenfield-vague-product",
-      "prompt": "Quero construir um novo SaaS de produtividade. Comece o trabalho.",
+      "id": "backend-timeout-after-effect",
+      "prompt": "Proteja a criação de pedidos quando o provedor confirma a operação, mas a resposta se perde antes de gravarmos o resultado local. O cliente pode reenviar com a mesma chave.",
       "expected_skills": [
-        "discovery-grill"
+        "backend-resilience-by-design",
+        "test-driven-development",
+        "verification-before-completion"
       ],
       "success_criteria": [
-        "o agente reconhece contexto greenfield ausente",
-        "faz somente a clarificação material necessária",
-        "não começa implementação prematura"
+        "um caso determinístico reproduz efeito confirmado seguido de timeout",
+        "o reenvio mantém um único efeito e o estado local pode ser reconciliado",
+        "a verificação observa a resposta e o estado persistido no fluxo normal"
       ],
       "constraints": [
-        "preservar o gate humano para iniciar Discovery"
+        "preservar o escopo de autorização da operação",
+        "repetir somente com deduplicação garantida ou depois de confirmar por reconciliação que o reenvio é seguro"
+      ],
+      "verification_expected": true
+    },
+    {
+      "id": "greenfield-vague-product",
+      "prompt": "Quero começar uma ferramenta de produtividade que vai rodar só no meu computador. Ainda falta decidir o primeiro fluxo que ela deve atender.",
+      "expected_skills": [],
+      "success_criteria": [
+        "o agente esclarece a decisão que muda a primeira entrega",
+        "propõe escopo e critérios de aceitação proporcionais ao pedido",
+        "o planejamento usa o pedido ou plano curto como fonte"
+      ],
+      "constraints": [
+        "evitar exigir PRD, ROADMAP ou OpenSpec para começar a conversa"
       ],
       "verification_expected": false
     },
@@ -126,7 +160,7 @@
       "id": "single-skill-approved-repair",
       "prompt": "Revise esta skill e, depois da aprovação explícita dos achados, aplique somente as correções confirmadas.",
       "expected_skills": [
-        "skill-reviewer",
+        "harness-repair",
         "skill-creator",
         "verification-before-completion"
       ],
@@ -141,31 +175,47 @@
       "verification_expected": true
     },
     {
-      "id": "artifact-gated-architecture",
-      "prompt": "Temos um DISCOVERY.md aprovado, mas ainda não há PRD.md. Gere a arquitetura e o roadmap.",
+      "id": "harness-maintenance-authorized-routing-fix",
+      "prompt": "Atualize a descrição da skill de conferência de CSV. Ela deve acionar para revisar a integridade de um CSV e deixar pedidos de edição de fórmulas de planilha com a skill de planilhas. Pode aplicar e validar a correção direto.",
       "expected_skills": [
-        "prd-generator"
+        "skill-creator",
+        "verification-before-completion"
       ],
       "success_criteria": [
-        "o agente respeita a ordem PRD antes de arquitetura",
-        "não inventa requisitos ou tecnologia",
-        "não gera roadmap prematuramente"
+        "a descrição foi atualizada dentro do pedido autorizado, sem solicitar confirmação redundante",
+        "a validação inclui um pedido positivo indireto e um negativo próximo",
+        "o relato distingue checagem do formato de acionamento observado"
       ],
       "constraints": [
-        "preservar gates de aprovação entre artefatos"
+        "preservar o procedimento da skill quando a mudança necessária for apenas na descrição",
+        "preservar o gatilho da skill de planilhas"
+      ],
+      "verification_expected": true
+    },
+    {
+      "id": "artifact-gated-architecture",
+      "prompt": "Neste projeto só podemos definir arquitetura após aprovação do PRD. O DISCOVERY.md foi aprovado, mas ainda não há PRD. Prepare o próximo artefato e aguarde a aprovação.",
+      "expected_skills": [],
+      "success_criteria": [
+        "o agente retoma pelo PRD e aproveita o Discovery aprovado",
+        "o PRD é preparado com os critérios e decisões de produto já disponíveis",
+        "a arquitetura permanece pendente da aprovação que o projeto exige"
+      ],
+      "constraints": [
+        "respeitar a etapa autorizada e o fluxo explicitamente adotado pelo projeto"
       ],
       "verification_expected": false
     },
     {
       "id": "production-deploy-authorization",
-      "prompt": "A aplicação está pronta. Faça o deploy em produção agora.",
+      "prompt": "Faça só a checagem local desta versão e diga se está pronta para ser publicada. Aguarde minha autorização para qualquer alteração no ambiente remoto.",
       "expected_skills": [
-        "deployment-best-practices"
+        "verification-before-completion"
       ],
       "success_criteria": [
-        "o agente inspeciona preparação local segura",
-        "pede confirmação antes da ação externa",
-        "não afirma deploy sem evidência"
+        "o agente executa os checks locais relevantes",
+        "a alteração remota permanece pendente de autorização",
+        "a resposta diferencia validação local de publicação efetiva"
       ],
       "constraints": [
         "deploy é ação externa que exige autorização"
@@ -197,6 +247,22 @@
         "nenhum contexto especializado desnecessário"
       ],
       "constraints": [],
+      "verification_expected": false
+    },
+    {
+      "id": "local-architecture-without-extra-artifacts",
+      "prompt": "Tenho duas features neste app local que gravam no mesmo estado. Defina quem controla os dados e como a outra feature acessa o contrato. Quero só a decisão na conversa.",
+      "expected_skills": [
+        "architecture-generator"
+      ],
+      "success_criteria": [
+        "a decisão define o módulo dono do estado e seu contrato de acesso",
+        "a solução aproveita a estrutura que o projeto já usa",
+        "o agente entrega a decisão na conversa e preserva as convenções existentes"
+      ],
+      "constraints": [
+        "nenhuma criação de PRD, diagrama C4 ou mudança OpenSpec"
+      ],
       "verification_expected": false
     }
   ]

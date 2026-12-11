@@ -9,6 +9,11 @@
 
 ## Decisões Tomadas
 
+- [2026-12-11] O planejamento local usa `spec-first`. Artefatos de produto seguem a necessidade do pedido ou a convenção do projeto, e a mesma skill cobre stack e fronteiras de arquitetura.
+
+- [2026-12-11] O Modern Web Guidance é consultado sob demanda para decisões de plataforma na skill `frontend-design`. A versão instalada do Next.js e sua configuração orientam decisões de App Router.
+- [2026-12-11] A manutenção do harness verifica estrutura, acionamento e resultado. A aprovação já contida no pedido de edição vale para correções dentro do escopo.
+
 ## Bugs Conhecidos / Débitos Técnicos
 
 ## Lições Aprendidas

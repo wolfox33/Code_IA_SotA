@@ -1,43 +1,11 @@
-# Performance Optimization — Caching
+# Cache de conversas
 
-Conteúdo referencial de caching strategies para chat-application-engineering.
+Para cache de dados e invalidação no servidor, use a [referência de cache do App Router](../../../nextjs-app-router-patterns/references/caching.md).
 
-## Next.js Caching
+Quando o projeto usar TanStack Query:
 
-```typescript
-// Cached for 1 hour
-const posts = await fetch('/api/posts', {
-  next: { revalidate: 3600 },
-})
+- Use chaves que identifiquem a conversa e seu escopo. Remova ou isole o cache privado quando mudar a sessão ou o workspace.
+- Defina `staleTime` conforme o frescor que o fluxo exige. Em v5, `gcTime` controla quanto tempo uma consulta inativa fica em memória.
+- Reconcile eventos recebidos na query correspondente. Após uma mutação, confirme que a lista e a conversa aberta convergem para os dados persistidos.
 
-// Cache with tags
-const data = await fetch('/api/data', {
-  next: { tags: ['posts'] },
-})
-
-// Revalidate
-import { revalidateTag } from 'next/cache'
-revalidateTag('posts')
-```
-
-## Pattern 1: React Query Cache
-
-```typescript
-// lib/query-client.ts
-import { QueryClient } from '@tanstack/react-query'
-
-export const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 60 * 1000, // 1 minute
-      cacheTime: 5 * 60 * 1000, // 5 minutes
-    },
-  },
-})
-
-// Use in components
-const { data } = useQuery({
-  queryKey: ['conversations'],
-  queryFn: () => fetch('/api/conversations').then((r) => r.json()),
-})
-```
+[Migração para TanStack Query v5](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5)
