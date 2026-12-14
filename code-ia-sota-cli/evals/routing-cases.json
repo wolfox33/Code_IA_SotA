@@ -347,6 +347,30 @@
       }
     },
     {
+      "skill": "research-mindset",
+      "cases": {
+        "clear_positive": "Ajude-me a escolher entre duas linhas de pesquisa e definir que resultado justificaria abandonar a escolhida.",
+        "indirect_positive": "Toda semana abandono o que estou investigando para seguir o artigo mais comentado. Como decido o que merece mais uma semana?",
+        "negative": "Corrija a ortografia do título do meu diário de pesquisa.",
+        "ambiguous": {
+          "prompt": "Depois de três experimentos de classificação sem ganho, ajude a decidir se vale manter a pergunta de pesquisa e que evidência mudaria a decisão.",
+          "required_skills": [
+            "research-mindset"
+          ],
+          "allowed_skills": [
+            "research-mindset",
+            "ml"
+          ],
+          "max_selected_skills": 2
+        },
+        "competitor": {
+          "prompt": "A hipótese e o protocolo já estão definidos. Treine o classificador de imagens e calcule a acurácia no conjunto de teste.",
+          "skill": "ml"
+        },
+        "none": "Traduza a expressão research question para português."
+      }
+    },
+    {
       "skill": "skill-creator",
       "cases": {
         "clear_positive": "Crie uma skill para repetir a conferência de imports de CSV com o checklist e o exemplo que já usamos.",

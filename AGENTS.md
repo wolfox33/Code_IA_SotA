@@ -22,6 +22,7 @@ Use as descrições ou a invocação explícita para selecionar skills em `.agen
 - Bug ou teste falhando: use [systematic-debugging](.agents/skills/systematic-debugging/SKILL.md). Para corrigir regressão reproduzível ou implementar regra de negócio, use [test-driven-development](.agents/skills/test-driven-development/SKILL.md).
 - APIs, dados e integrações com requisitos de resiliência: use [backend-resilience-by-design](.agents/skills/backend-resilience-by-design/SKILL.md). Fluxos conversacionais: use [chat-application-engineering](.agents/skills/chat-application-engineering/SKILL.md).
 - UI, design system, HTML, CSS, APIs ou desempenho no navegador: use [frontend-design](.agents/skills/frontend-design/SKILL.md). Para vistas C4 solicitadas ou mantidas pelo projeto, use [c4-architecture](.agents/skills/c4-architecture/SKILL.md).
+- Para iniciar um ciclo de pesquisa de sinal ou estratégia quantitativa, siga [quant-research-loop](.agents/workflows/quant-research-loop.md). Para escolher problemas, rever a direção ou aprender com experimentos em qualquer área, use [research-mindset](.agents/skills/research-mindset/SKILL.md).
 - Manutenção de instruções, skills ou workflows: siga [harness-maintenance](.agents/workflows/harness-maintenance.md).
 - Antes de concluir uma mudança significativa: use [verification-before-completion](.agents/skills/verification-before-completion/SKILL.md).
 

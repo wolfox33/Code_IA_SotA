@@ -2,14 +2,14 @@
   "schema_version": "1.0.0",
   "portable": {
     "catalog": {
-      "skill_count": 18,
-      "name_chars": 354,
-      "description_chars": 3352,
-      "relative_path_chars": 786,
-      "component_chars": 4492,
-      "component_approximate_tokens": 1123,
-      "serialized_chars": 5195,
-      "serialized_approximate_tokens": 1299,
+      "skill_count": 19,
+      "name_chars": 370,
+      "description_chars": 3619,
+      "relative_path_chars": 826,
+      "component_chars": 4815,
+      "component_approximate_tokens": 1204,
+      "serialized_chars": 5557,
+      "serialized_approximate_tokens": 1390,
       "skills": [
         {
           "name": "architecture-generator",
@@ -82,6 +82,11 @@
           "relative_path": ".agents/skills/quant/SKILL.md"
         },
         {
+          "name": "research-mindset",
+          "description_chars": 267,
+          "relative_path": ".agents/skills/research-mindset/SKILL.md"
+        },
+        {
           "name": "skill-creator",
           "description_chars": 174,
           "relative_path": ".agents/skills/skill-creator/SKILL.md"
@@ -105,23 +110,23 @@
     },
     "loaded_content": {
       "skill_files": {
-        "count": 18,
-        "characters": 68417,
-        "bytes": 69960,
-        "approximate_tokens": 17105
+        "count": 19,
+        "characters": 79685,
+        "bytes": 81555,
+        "approximate_tokens": 19922
       },
       "references": {
-        "count": 75,
-        "characters": 173117,
-        "bytes": 174970,
-        "approximate_tokens": 43280
+        "count": 76,
+        "characters": 182867,
+        "bytes": 184952,
+        "approximate_tokens": 45717
       }
     }
   },
   "environment": {
     "root_path_chars": 20,
-    "absolute_path_chars": 1164,
-    "absolute_component_chars": 4870,
-    "absolute_component_approximate_tokens": 1218
+    "absolute_path_chars": 1225,
+    "absolute_component_chars": 5214,
+    "absolute_component_approximate_tokens": 1304
   }
 }
